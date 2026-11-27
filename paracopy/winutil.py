@@ -101,6 +101,38 @@ def set_dark_title_bar(widget, dark: bool) -> None:
         pass
 
 
+_icon_handles: dict[int, int] = {}  # size -> HICON, kept for the app's lifetime
+
+
+def set_window_icon(widget) -> None:
+    """Give the window sharp title-bar and taskbar icons.
+
+    Tk's iconbitmap shrinks one large image to every size, which blurs the
+    16 px title-bar icon. Here Windows loads the exact sizes it draws (at the
+    current display scaling) from the hand-drawn entries in app.ico.
+    """
+    hwnd = _toplevel_hwnd(widget)
+    if not hwnd:
+        return
+    try:
+        import ctypes
+        user32 = ctypes.windll.user32
+        user32.LoadImageW.restype = ctypes.c_void_p
+        user32.SendMessageW.argtypes = [ctypes.c_void_p, ctypes.c_uint, ctypes.c_size_t, ctypes.c_void_p]
+        SM_CXICON, SM_CXSMICON, IMAGE_ICON, LR_LOADFROMFILE, WM_SETICON = 11, 49, 1, 0x10, 0x80
+        path = icon_path()
+        for which, metric in ((0, SM_CXSMICON), (1, SM_CXICON)):  # ICON_SMALL, ICON_BIG
+            size = user32.GetSystemMetrics(metric)
+            if size not in _icon_handles:
+                handle = user32.LoadImageW(None, path, IMAGE_ICON, size, size, LR_LOADFROMFILE)
+                if not handle:
+                    return
+                _icon_handles[size] = handle
+            user32.SendMessageW(hwnd, WM_SETICON, which, _icon_handles[size])
+    except (AttributeError, OSError):
+        pass
+
+
 # ------------------------------------------------- Explorer right-click menu ---
 
 _KEY_FOLDER = rf"Software\Classes\Directory\shell\{APP_NAME}"

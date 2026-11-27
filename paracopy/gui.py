@@ -926,6 +926,9 @@ def main(argv: Optional[list[str]] = None) -> None:
         root.iconbitmap(default=winutil.icon_path())  # also used by dialogs
     except tk.TclError:
         pass
+    # Then replace the main window's icons with sharp, exact-size ones once
+    # the native window exists.
+    root.after(30, lambda: winutil.set_window_icon(root))
     root.columnconfigure(0, weight=1)
     root.rowconfigure(0, weight=1)
     root.minsize(820, 760)
