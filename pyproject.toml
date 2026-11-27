@@ -1,5 +1,7 @@
 [project]
-name = "paracopy"
+# "paracopy" on PyPI is an unrelated project, so the install name differs.
+# The app, the Python package and the command are all still ParaCopy/paracopy.
+name = "paracopy-win"
 version = "0.2.0"
 description = "A GUI for fast, multithreaded folder copies on Windows, using robocopy as the engine."
 readme = "README.md"

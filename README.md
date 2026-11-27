@@ -54,6 +54,17 @@ python -m paracopy
 or double-click `ParaCopy.pyw`. Folders can be passed in:
 `python -m paracopy --source D:\Photos --dest G:\Backup\Photos`.
 
+To install it as a command instead (from this folder):
+
+```powershell
+pip install .
+```
+
+That adds a `paracopy` command that opens the app. The install name is
+`paracopy-win`, because the name `paracopy` on PyPI belongs to an unrelated
+project (copying one folder to many USB or SD cards), so remove it with
+`pip uninstall paracopy-win`.
+
 ### Building the .exe
 
 ```powershell
