@@ -1,0 +1,17 @@
+[project]
+name = "paracopy"
+version = "0.1.0"
+description = "A GUI for fast, multithreaded folder copies on Windows, using robocopy as the engine."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.gui-scripts]
+paracopy = "paracopy.gui:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["paracopy"]
