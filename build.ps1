@@ -13,13 +13,16 @@ if (-not (Test-Path "$venv\Scripts\python.exe")) {
 }
 & "$venv\Scripts\python.exe" -m pip install --quiet --upgrade "pyinstaller>=6,<7"
 
+# Full paths: with --specpath, PyInstaller resolves relative paths against the
+# spec folder (build\), not this folder.
+$icon = Join-Path $PSScriptRoot "paracopy\assets\app.ico"
 & "$venv\Scripts\python.exe" -m PyInstaller `
     --noconfirm --clean --onefile --windowed `
     --name ParaCopy `
-    --icon paracopy\assets\app.ico `
-    --add-data "paracopy\assets\app.ico;paracopy\assets" `
+    --icon $icon `
+    --add-data "$icon;paracopy\assets" `
     --distpath dist --workpath build\pyinstaller --specpath build `
-    ParaCopy.pyw
+    (Join-Path $PSScriptRoot "ParaCopy.pyw")
 
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
 $exe = Get-Item dist\ParaCopy.exe
