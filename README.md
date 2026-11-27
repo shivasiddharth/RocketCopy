@@ -20,6 +20,29 @@ only copies what changed.
 For a few very large files the disk's raw speed is the limit, and the gap
 between the two is small.
 
+## Features
+
+- **Fast**: many files copied at once (robocopy `/MT`). 6–21× faster than
+  Explorer for folders of small files; see [RESULTS.md](RESULTS.md).
+- **Automatic thread count**: detects whether each folder is on an NVMe SSD,
+  SATA SSD, hard drive, USB drive or network share, and picks threads to suit
+  (8 for USB and hard drives, 16 for internal SSDs, 32 for network shares).
+- **Accurate progress**: percentage, files and bytes done, speed, time left and
+  the expected finish time, even with many threads.
+- **Preview before copying**: lists the files that would be copied and, in
+  Mirror mode, every file and folder that would be deleted. Also checks free
+  space on the destination and gives a rough time. Nothing is changed.
+- **Pause and resume** a running copy.
+- **Check the copy afterwards**: every source file is in the destination with
+  the same size, optionally with the same contents (compared by hash).
+- **Retry failed** files only, without re-running the whole copy.
+- **Keeps the PC awake** while copying, and plays a sound and flashes the
+  taskbar button when finished.
+- **Explorer right-click menu** (optional): right-click a folder to copy from
+  it, or inside a folder to copy into it.
+- **Dark theme**, light theme, or follow Windows.
+- **Single .exe**, no installer and no Python needed on the PC that runs it.
+
 ## Running it
 
 Requirements: Windows 10/11 and Python 3.10+ (standard library only, no packages).
@@ -28,7 +51,17 @@ Requirements: Windows 10/11 and Python 3.10+ (standard library only, no packages
 python -m paracopy
 ```
 
-or double-click `ParaCopy.pyw`.
+or double-click `ParaCopy.pyw`. Folders can be passed in:
+`python -m paracopy --source D:\Photos --dest G:\Backup\Photos`.
+
+### Building the .exe
+
+```powershell
+powershell -ExecutionPolicy Bypass -File build.ps1
+```
+
+This installs PyInstaller into `build\venv` (your normal Python is left alone)
+and writes `dist\ParaCopy.exe`, a single file you can copy to any Windows PC.
 
 ## Using it
 
@@ -38,16 +71,24 @@ or double-click `ParaCopy.pyw`.
    - **Copy**: replace destination files that differ from the source.
    - **Update**: like Copy, but never replace a destination file that is newer.
    - **Mirror**: make Destination identical to Source. This **deletes**
-     destination files that are not in Source, and asks before starting.
-3. Set **Threads**: 16–64 for SSDs, about 8 for hard drives and USB sticks.
+     destination files that are not in Source, and offers a preview first.
+3. Leave **Threads** on *Automatic*, or set it yourself.
 4. Optionally exclude folders or files by name (`node_modules; .venv; *.tmp`).
-5. Press **Start copy**.
+5. Press **Preview…** to see what will happen, or **Start copy**.
 
-The exact robocopy command is shown before you start, so you can also run it
-yourself. Settings are remembered in `%APPDATA%\ParaCopy\settings.json`.
+The exact robocopy command is shown before you start (Tools → Copy robocopy
+command puts it on the clipboard). Settings are remembered in
+`%APPDATA%\ParaCopy\settings.json`.
 
-With *Count files first* on, ParaCopy scans the source in parallel with the
-copy, then switches the progress bar to a percentage and estimates time left.
+With *Count files first* on, ParaCopy counts the source while it copies, then
+switches the progress bar to a percentage and estimates time left. Time left is
+the longer of "files left at the current file rate" and "bytes left at the
+current byte rate", so it stays sensible for both tiny and huge files.
+
+**Explorer menu.** Tools → *Show in Explorer's right-click menu* adds two
+entries for your user account only (no administrator rights; untick to remove).
+On Windows 11 they are under *Show more options*. Add them from the location
+you will keep ParaCopy in, since the entries point at that path.
 
 ## Benchmark
 
@@ -79,7 +120,8 @@ Windows file cache for every engine; times measure how long the copy takes to
 return, as a user would see it. Explorer is measured without its progress
 window, so real Explorer copies are, if anything, slightly slower than shown.
 
-See [RESULTS.md](RESULTS.md) for the results on the development machine.
+See [RESULTS.md](RESULTS.md) for the results on the development machine
+(also under Help → Benchmark results in the app).
 
 ## Tests
 

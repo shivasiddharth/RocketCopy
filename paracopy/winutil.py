@@ -1,0 +1,173 @@
+"""Small Windows integrations: keep the PC awake, flash the taskbar button,
+dark title bars, and the Explorer right-click menu.
+
+Everything here fails quietly off Windows or when an API is missing."""
+from __future__ import annotations
+
+import os
+import sys
+from typing import Optional
+
+from . import APP_NAME
+
+# ------------------------------------------------------------- keep awake ---
+
+ES_CONTINUOUS, ES_SYSTEM_REQUIRED = 0x80000000, 0x00000001
+
+
+def keep_awake(on: bool) -> bool:
+    """Stop Windows sleeping while a copy runs (the screen may still turn off).
+    Must be called from the same thread to turn it on and off."""
+    try:
+        import ctypes
+        flags = ES_CONTINUOUS | (ES_SYSTEM_REQUIRED if on else 0)
+        return bool(ctypes.windll.kernel32.SetThreadExecutionState(flags))
+    except (AttributeError, OSError):
+        return False
+
+
+# ------------------------------------------------------------ notification ---
+
+def _toplevel_hwnd(widget) -> Optional[int]:
+    try:
+        import ctypes
+        return ctypes.windll.user32.GetParent(widget.winfo_id()) or widget.winfo_id()
+    except (AttributeError, OSError):
+        return None
+
+
+def flash_taskbar(widget, times: int = 5) -> None:
+    """Flash the window's taskbar button until the user switches to it."""
+    hwnd = _toplevel_hwnd(widget)
+    if not hwnd:
+        return
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class FLASHWINFO(ctypes.Structure):
+            _fields_ = [("cbSize", wintypes.UINT), ("hwnd", wintypes.HWND), ("dwFlags", wintypes.DWORD),
+                        ("uCount", wintypes.UINT), ("dwTimeout", wintypes.DWORD)]
+
+        FLASHW_ALL, FLASHW_TIMERNOFG = 0x3, 0xC
+        info = FLASHWINFO(ctypes.sizeof(FLASHWINFO), hwnd, FLASHW_ALL | FLASHW_TIMERNOFG, times, 0)
+        ctypes.windll.user32.FlashWindowEx(ctypes.byref(info))
+    except (AttributeError, OSError):
+        pass
+
+
+def play_sound(ok: bool) -> None:
+    try:
+        import winsound
+        winsound.MessageBeep(winsound.MB_OK if ok else winsound.MB_ICONHAND)
+    except (ImportError, RuntimeError):
+        pass
+
+
+def window_has_focus(widget) -> bool:
+    try:
+        return widget.focus_displayof() is not None
+    except Exception:  # tkinter raises KeyError for some popups
+        return False
+
+
+# ------------------------------------------------------------------ theme ---
+
+def system_uses_dark_mode() -> bool:
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                            r"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize") as k:
+            return winreg.QueryValueEx(k, "AppsUseLightTheme")[0] == 0
+    except (ImportError, OSError):
+        return False
+
+
+def set_dark_title_bar(widget, dark: bool) -> None:
+    hwnd = _toplevel_hwnd(widget)
+    if not hwnd:
+        return
+    try:
+        import ctypes
+        value = ctypes.c_int(1 if dark else 0)
+        for attr in (20, 19):  # DWMWA_USE_IMMERSIVE_DARK_MODE (newer, older builds)
+            if ctypes.windll.dwmapi.DwmSetWindowAttribute(hwnd, attr, ctypes.byref(value), 4) == 0:
+                break
+        # Redraw the frame so the change shows at once.
+        SWP_NOSIZE, SWP_NOMOVE, SWP_NOZORDER, SWP_NOACTIVATE, SWP_FRAMECHANGED = 1, 2, 4, 0x10, 0x20
+        ctypes.windll.user32.SetWindowPos(hwnd, 0, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE | SWP_NOZORDER
+                                          | SWP_NOACTIVATE | SWP_FRAMECHANGED)
+    except (AttributeError, OSError):
+        pass
+
+
+# ------------------------------------------------- Explorer right-click menu ---
+
+_KEY_FOLDER = rf"Software\Classes\Directory\shell\{APP_NAME}"
+_KEY_BACKGROUND = rf"Software\Classes\Directory\Background\shell\{APP_NAME}"
+
+
+def launch_command() -> list[str]:
+    """How Explorer should start this app: the .exe when frozen, otherwise
+    pythonw.exe with the launcher script."""
+    if getattr(sys, "frozen", False):
+        return [sys.executable]
+    exe = sys.executable
+    pyw = os.path.join(os.path.dirname(exe), "pythonw.exe")
+    if os.path.exists(pyw):
+        exe = pyw
+    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ParaCopy.pyw")
+    return [exe, script]
+
+
+def icon_path() -> str:
+    """The app icon, also inside a single-file .exe (unpacked to sys._MEIPASS)."""
+    base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
+    sub = os.path.join("paracopy", "assets") if hasattr(sys, "_MEIPASS") else "assets"
+    return os.path.join(base, sub, "app.ico")
+
+
+def _quote(parts: list[str]) -> str:
+    return " ".join(f'"{p}"' for p in parts)
+
+
+def context_menu_entries() -> list[tuple[str, str, str]]:
+    """(registry key, menu text, command) for each menu entry. Right-clicking a
+    folder copies *from* it; right-clicking inside a folder copies *into* it."""
+    base = _quote(launch_command())
+    return [
+        (_KEY_FOLDER, f"Copy with {APP_NAME}…", f'{base} --source "%1"'),
+        (_KEY_BACKGROUND, f"Copy a folder here with {APP_NAME}…", f'{base} --dest "%V"'),
+    ]
+
+
+def context_menu_installed() -> bool:
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _KEY_FOLDER + r"\command"):
+            return True
+    except (ImportError, OSError):
+        return False
+
+
+def install_context_menu() -> None:
+    """Add the entries for the current user only (no administrator rights needed)."""
+    import winreg
+    # A frozen .exe carries its own icon; otherwise point at the .ico file.
+    icon = launch_command()[0] if getattr(sys, "frozen", False) else icon_path()
+    for key, text, command in context_menu_entries():
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, key) as k:
+            winreg.SetValueEx(k, "", 0, winreg.REG_SZ, text)
+            winreg.SetValueEx(k, "Icon", 0, winreg.REG_SZ, icon)
+        with winreg.CreateKey(winreg.HKEY_CURRENT_USER, key + r"\command") as k:
+            winreg.SetValueEx(k, "", 0, winreg.REG_SZ, command)
+
+
+def uninstall_context_menu() -> None:
+    import winreg
+    for key, _text, _command in context_menu_entries():
+        for sub in (key + r"\command", key):
+            try:
+                winreg.DeleteKey(winreg.HKEY_CURRENT_USER, sub)
+            except OSError:
+                pass

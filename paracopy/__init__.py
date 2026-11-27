@@ -1,2 +1,4 @@
-"""ParaCopy: a GUI for fast, multithreaded folder copies on Windows (robocopy engine)."""
-__version__ = "0.1.0"
+"""ParaCopy: fast multithreaded folder copies on Windows."""
+
+APP_NAME = "ParaCopy"
+__version__ = "0.2.0"
