@@ -1,19 +1,22 @@
 """Draws ParaCopy's icon and writes paracopy/assets/app.ico (plus PNGs).
 
-The mark: three parallel arrows ("many files at once"), staggered so they
-read as streams in motion, white on a blue rounded square.
+The mark: the familiar "copy" symbol (two overlapping pages) with speed
+lines trailing behind it, white on a blue rounded square: fast copying.
 
-Each size is drawn on its own pixel grid rather than shrunk from the large
-one, so the arrows stay sharp in the title bar (16 px) and taskbar (24-32 px).
-Needs Pillow (a development tool only; the app itself does not use it):
+The design is described in 256 units. Small sizes snap every edge to whole
+pixels and drop details that would only blur (the page's text lines, the
+folded corner), so the icon stays sharp in the title bar (16 px) and the
+taskbar (24-32 px). Needs Pillow (a development tool; the app does not):
 
-    python tools/make_icon.py
+    python tools/make_icon.py            # writes the icon
+    python tools/make_icon.py --preview out.png [variant ...]
 """
 from __future__ import annotations
 
 import os
+import sys
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageChops, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ASSETS = os.path.join(os.path.dirname(HERE), "paracopy", "assets")
@@ -21,34 +24,28 @@ ASSETS = os.path.join(os.path.dirname(HERE), "paracopy", "assets")
 SS = 8  # supersampling factor
 TOP_LEFT = (56, 189, 248)      # sky blue
 BOTTOM_RIGHT = (37, 70, 214)   # deep blue
+INK = (37, 99, 235)            # blue used on the white page
 SIZES = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
 
-# Per size: corner radius, arrow thickness, arrowhead half-height and length,
-# and each arrow as (centre y, tail x, tip x), all in that size's pixels.
-# Thickness and centres are chosen so line edges fall on pixel boundaries.
-SPECS = {
-    16: dict(radius=3, thick=2, head=2.5, head_len=3.5,
-             arrows=[(4, 2, 12), (8, 4, 14.5), (12, 2, 11)]),
-    20: dict(radius=4, thick=2, head=3, head_len=4,
-             arrows=[(5, 3, 15), (10, 5, 18), (15, 3, 14)]),
-    24: dict(radius=5, thick=2, head=3.5, head_len=5,
-             arrows=[(6, 3, 18), (12, 6, 21.5), (18, 3, 16)]),
-    32: dict(radius=7, thick=3, head=4.5, head_len=6,
-             arrows=[(8.5, 4, 24), (16, 8, 28.5), (23.5, 4, 21)]),
+# Each variant: pages as (x0, y0, x1, y1) in 256 units, speed lines as
+# (y, x0, x1, opacity), and what to print on the front page.
+VARIANTS = {
+    # Pages to the right, three speed lines trailing on the left.
+    "streak": dict(back=(100, 40, 186, 150), front=(134, 92, 220, 214),
+                   lines=[(92, 40, 82, 0.7), (132, 22, 82, 1.0), (172, 46, 82, 0.7)],
+                   mark="text"),
+    # Centred pages with a forward double chevron on the front page.
+    "chevron": dict(back=(52, 36, 160, 168), front=(96, 88, 204, 220),
+                    lines=[], mark="chevron"),
+    # Speed lines and a chevron on the front page.
+    "streak-chevron": dict(back=(100, 40, 186, 150), front=(134, 92, 220, 214),
+                           lines=[(92, 40, 82, 0.7), (132, 22, 82, 1.0), (172, 46, 82, 0.7)],
+                           mark="chevron"),
 }
-
-
-def big_spec(size: int) -> dict:
-    """Geometry for 40 px and up, scaled from a 256-unit design."""
-    k = size / 256
-    arrows = [(68, 36, 186), (128, 72, 226), (188, 36, 166)]
-    return dict(radius=52 * k, thick=24 * k, head=34 * k, head_len=46 * k,
-                arrows=[(y * k, a * k, b * k) for y, a, b in arrows],
-                margin=10 * k, fade=size >= 64)
+DEFAULT = "chevron"
 
 
 def gradient(n: int) -> Image.Image:
-    """Diagonal gradient from top-left to bottom-right."""
     k = 128  # a smooth gradient needs no more; scaled up afterwards
     g = Image.new("RGB", (k, k))
     px = g.load()
@@ -59,41 +56,138 @@ def gradient(n: int) -> Image.Image:
     return g.resize((n, n), Image.BILINEAR)
 
 
-def draw(size: int) -> Image.Image:
-    s = SPECS.get(size) or big_spec(size)
+def draw(size: int, variant: str = DEFAULT) -> Image.Image:
+    v = VARIANTS[variant]
+    k = size / 256
+    small = size < 40          # snap to pixels, fewer details
     n = size * SS
-    m = s.get("margin", 0) * SS
+
+    def px(u: float) -> float:
+        """256 units -> supersampled pixels, snapped to whole pixels when small."""
+        p = u * k
+        return (round(p) if small else p) * SS
+
+    def box(b):
+        return tuple(px(c) for c in b)
+
+    def thick(u: float, minimum: int = 1) -> float:
+        p = u * k
+        return (max(minimum, round(p)) if small else p) * SS
 
     # Background: gradient clipped to a rounded square.
-    mask = Image.new("L", (n, n), 0)
-    ImageDraw.Draw(mask).rounded_rectangle((m, m, n - 1 - m, n - 1 - m), radius=s["radius"] * SS, fill=255)
+    m = 0 if small else 10 * k * SS
+    radius = max(2, round(52 * k)) * SS if small else 52 * k * SS
+    bg = Image.new("L", (n, n), 0)
+    ImageDraw.Draw(bg).rounded_rectangle((m, m, n - 1 - m, n - 1 - m), radius=radius, fill=255)
     img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    img.paste(gradient(n), (0, 0), mask)
+    img.paste(gradient(n), (0, 0), bg)
 
-    # Arrows, drawn as a white layer whose alpha fades towards the tail on
-    # large sizes (a hint of speed); solid on small sizes for legibility.
-    layer = Image.new("L", (n, n), 0)
-    d = ImageDraw.Draw(layer)
-    t, h, hl_ = s["thick"] * SS, s["head"] * SS, s["head_len"] * SS
-    for cy, x0, x1 in s["arrows"]:
-        cy, x0, x1 = cy * SS, x0 * SS, x1 * SS
-        base = x1 - hl_
-        if s.get("fade"):
-            steps = 48
-            for i in range(steps):
-                a = x0 + (base - x0) * i / steps
-                b = x0 + (base - x0) * (i + 1) / steps + 1
-                d.rectangle((a, cy - t / 2, b, cy + t / 2), fill=round(90 + 165 * (i + 1) / steps))
-            d.ellipse((x0 - t / 2, cy - t / 2, x0 + t / 2, cy + t / 2), fill=90)
-        else:
-            d.rectangle((x0, cy - t / 2, base, cy + t / 2), fill=255)
-        d.polygon([(base, cy - h), (x1, cy), (base, cy + h)], fill=255)
     white = Image.new("RGBA", (n, n), (255, 255, 255, 255))
-    img.paste(white, (0, 0), layer)
-    return img.resize((size, size), Image.LANCZOS if size >= 40 else Image.BOX)
+    page_r = thick(14, 1) if size >= 24 else SS * 0.75
+    gap = thick(9, 1)
+
+    # Back page, cut away around the front page so the two read as separate.
+    back = Image.new("L", (n, n), 0)
+    ImageDraw.Draw(back).rounded_rectangle(box(v["back"]), radius=page_r, fill=150)
+    fx0, fy0, fx1, fy1 = box(v["front"])
+    cut = Image.new("L", (n, n), 0)
+    ImageDraw.Draw(cut).rounded_rectangle((fx0 - gap, fy0 - gap, fx1 + gap, fy1 + gap),
+                                          radius=page_r + gap, fill=255)
+    back = ImageChops.subtract(back, cut)
+    img.paste(white, (0, 0), back)
+
+    # Front page, with a folded top-right corner on larger sizes.
+    front = Image.new("L", (n, n), 0)
+    d = ImageDraw.Draw(front)
+    d.rounded_rectangle((fx0, fy0, fx1, fy1), radius=page_r, fill=255)
+    fold = thick(30) if size >= 32 else 0
+    if fold:
+        d.polygon([(fx1 - fold, fy0 - 1), (fx1 + 1, fy0 - 1), (fx1 + 1, fy0 + fold)], fill=0)
+    img.paste(white, (0, 0), front)
+    if fold:
+        flap = Image.new("L", (n, n), 0)
+        ImageDraw.Draw(flap).polygon([(fx1 - fold, fy0), (fx1 - fold, fy0 + fold), (fx1, fy0 + fold)], fill=255)
+        img.paste(Image.new("RGBA", (n, n), (191, 219, 254, 255)), (0, 0), flap)
+
+    # What is printed on the front page.
+    ink = Image.new("RGBA", (n, n), INK + (255,))
+    mark = Image.new("L", (n, n), 0)
+    d = ImageDraw.Draw(mark)
+    pw, ph = fx1 - fx0, fy1 - fy0
+    if v["mark"] == "text" and size >= 32:
+        t = thick(11)
+        for i, frac in enumerate((0.72, 0.6, 0.42)):
+            y = fy0 + ph * (0.42 + 0.2 * i)
+            x0 = fx0 + pw * 0.18
+            d.rounded_rectangle((x0, y - t / 2, x0 + pw * frac, y + t / 2), radius=t / 2, fill=255)
+    elif v["mark"] == "chevron" and size >= 40:
+        t = thick(15, 1)
+        cy = fy0 + ph * 0.56
+        h = ph * 0.2
+        for cx in (fx0 + pw * 0.38, fx0 + pw * 0.62):
+            d.line([(cx - h * 0.55, cy - h), (cx + h * 0.45, cy), (cx - h * 0.55, cy + h)],
+                   fill=255, width=round(t), joint="curve")
+    img.paste(ink, (0, 0), mark)
+
+    # Speed lines.
+    for y, x0, x1, alpha in v["lines"]:
+        t = thick(15)
+        cy = px(y)
+        layer = Image.new("L", (n, n), 0)
+        ImageDraw.Draw(layer).rounded_rectangle((px(x0), cy - t / 2, px(x1), cy + t / 2),
+                                                radius=0 if small else t / 2, fill=round(255 * alpha))
+        img.paste(white, (0, 0), layer)
+
+    img.putalpha(ImageChops.multiply(img.getchannel("A"), bg))
+    out = img.resize((size, size), Image.LANCZOS if size >= 40 else Image.BOX)
+    if v["mark"] == "chevron" and size < 40:
+        # Too small to draw smoothly: set the chevron's pixels one by one,
+        # centred on the front page.
+        pixels = chevron_pixels(size)
+        w = max(x for x, _ in pixels) + 1
+        h = max(y for _, y in pixels) + 1
+        x0 = round((fx0 + fx1) / 2 / SS - w / 2)
+        y0 = round((fy0 + (fy1 - fy0) * 0.56) / SS - h / 2)
+        for x, y in pixels:
+            out.putpixel((x0 + x, y0 + y), INK + (255,))
+    return out
+
+
+def chevron_pixels(size: int) -> list[tuple[int, int]]:
+    """A ">>" drawn on the pixel grid: (arm length, stroke, gap) per size."""
+    arm, stroke, gap = {16: (2, 1, 1), 20: (3, 1, 1), 24: (3, 2, 1), 32: (4, 2, 1)}.get(size, (3, 2, 1))
+    pts = []
+    for row in range(2 * arm + 1):
+        off = arm - abs(arm - row)
+        for c in range(2):
+            start = off + c * (stroke + gap)
+            pts += [(start + i, row) for i in range(stroke)]
+    return pts
+
+
+def preview(path: str, variants: list[str]) -> None:
+    """A sheet of each variant at the sizes Windows uses, on light and dark."""
+    show = [16, 24, 32, 48, 256]
+    zoom = {16: 4, 24: 3, 32: 3, 48: 2, 256: 1}
+    w = sum(s * zoom[s] + 24 for s in show) + 24
+    row_h = 256 + 24
+    sheet = Image.new("RGBA", (w, row_h * 2 * len(variants)))
+    for r, name in enumerate(variants):
+        for j, bgc in enumerate([(243, 243, 243), (32, 32, 32)]):
+            y0 = (2 * r + j) * row_h
+            sheet.paste(Image.new("RGBA", (w, row_h), bgc + (255,)), (0, y0))
+            x = 24
+            for s in show:
+                im = draw(s, name).resize((s * zoom[s],) * 2, Image.NEAREST)
+                sheet.alpha_composite(im, (x, y0 + 12))
+                x += s * zoom[s] + 24
+    sheet.save(path)
 
 
 def main() -> None:
+    if len(sys.argv) > 2 and sys.argv[1] == "--preview":
+        preview(sys.argv[2], sys.argv[3:] or list(VARIANTS))
+        return
     os.makedirs(ASSETS, exist_ok=True)
     images = {size: draw(size) for size in SIZES}
     ico = os.path.join(ASSETS, "app.ico")
