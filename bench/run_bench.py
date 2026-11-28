@@ -1,8 +1,8 @@
-"""Benchmark ParaCopy's engine against Windows' built-in (Explorer/Shell) copy.
+"""Benchmark RocketCopy's engine against Windows' built-in (Explorer/Shell) copy.
 
 Example:
-    python -m bench.run_bench --src-root D:\\ParaCopyBench\\src ^
-        --dst D:\\ParaCopyBench\\dst --dst G:\\ParaCopyBench\\dst --runs 3
+    python -m bench.run_bench --src-root D:\\RocketCopyBench\\src ^
+        --dst D:\\RocketCopyBench\\dst --dst G:\\RocketCopyBench\\dst --runs 3
 """
 from __future__ import annotations
 
@@ -19,8 +19,8 @@ import subprocess
 import sys
 import time
 
-from paracopy.engine import CopyOptions, RobocopyRun
-from paracopy.scan import scan_tree
+from rocketcopy.engine import CopyOptions, RobocopyRun
+from rocketcopy.scan import scan_tree
 from bench.datasets import SCENARIOS
 from bench.shellcopy import shell_copy_contents
 
@@ -29,8 +29,8 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINES = {
     "explorer": "Windows Explorer copy (Shell engine)",
     "robocopy": "robocopy, default (1 thread)",
-    "paracopy-8": "ParaCopy, 8 threads",
-    "paracopy-32": "ParaCopy, 32 threads",
+    "rocketcopy-8": "RocketCopy, 8 threads",
+    "rocketcopy-32": "RocketCopy, 32 threads",
 }
 BASELINE = "explorer"
 

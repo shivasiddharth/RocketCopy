@@ -2,8 +2,8 @@ import os
 import tempfile
 import unittest
 
-from paracopy.engine import CopyOptions, RobocopyRun, build_args, describe_exit_code, parse_file_tokens
-from paracopy.scan import scan_tree
+from rocketcopy.engine import CopyOptions, RobocopyRun, build_args, describe_exit_code, parse_file_tokens
+from rocketcopy.scan import scan_tree
 
 
 def make_tree(root, n_dirs=5, n_files=20, size=1000):

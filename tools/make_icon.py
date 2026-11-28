@@ -1,4 +1,4 @@
-"""Draws ParaCopy's icon and writes paracopy/assets/app.ico (plus PNGs).
+"""Draws RocketCopy's icon and writes rocketcopy/assets/app.ico (plus PNGs).
 
 The mark: the familiar "copy" symbol (two overlapping pages) with speed
 lines trailing behind it, white on a blue rounded square: fast copying.
@@ -19,7 +19,7 @@ import sys
 from PIL import Image, ImageChops, ImageDraw
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(os.path.dirname(HERE), "paracopy", "assets")
+ASSETS = os.path.join(os.path.dirname(HERE), "rocketcopy", "assets")
 
 SS = 8  # supersampling factor
 TOP_LEFT = (56, 189, 248)      # sky blue

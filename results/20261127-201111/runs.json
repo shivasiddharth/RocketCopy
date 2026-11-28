@@ -2,7 +2,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 60.7238953000051,
@@ -13,7 +13,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 12.197337199992035,
@@ -24,8 +24,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 8.24324899999192,
   "files": 20000,
@@ -35,8 +35,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 4.487848000018857,
   "files": 20000,
@@ -46,7 +46,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 11.552200299978722,
@@ -57,8 +57,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 4.586371599987615,
   "files": 20000,
@@ -68,8 +68,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 4.830691500043031,
   "files": 20000,
@@ -79,7 +79,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 57.04144360002829,
@@ -90,8 +90,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 4.2482013999833725,
   "files": 20000,
@@ -101,8 +101,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 4.604199299996253,
   "files": 20000,
@@ -112,7 +112,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 54.60609919996932,
@@ -123,7 +123,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 9.86461590003455,
@@ -134,7 +134,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 63.98662300000433,
@@ -145,7 +145,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 18.112953400006518,
@@ -156,8 +156,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 9.221870500012301,
   "files": 20000,
@@ -167,8 +167,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 8.086251300002914,
   "files": 20000,
@@ -178,7 +178,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 17.72851179999998,
@@ -189,8 +189,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 9.205034899991006,
   "files": 20000,
@@ -200,8 +200,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 8.28721860004589,
   "files": 20000,
@@ -211,7 +211,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 62.56098959996598,
@@ -222,8 +222,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 9.260201700031757,
   "files": 20000,
@@ -233,8 +233,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 8.155302299943287,
   "files": 20000,
@@ -244,7 +244,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 64.87195669999346,
@@ -255,7 +255,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 17.633175699971616,
@@ -266,7 +266,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 72.64563210000051,
@@ -277,7 +277,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 26.960540600004606,
@@ -288,8 +288,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 11.81124519999139,
   "files": 20000,
@@ -299,8 +299,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 11.812751799996477,
   "files": 20000,
@@ -310,7 +310,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 27.69990870001493,
@@ -321,8 +321,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 11.475759499997366,
   "files": 20000,
@@ -332,8 +332,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 11.55349349998869,
   "files": 20000,
@@ -343,7 +343,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 68.81668419996276,
@@ -354,8 +354,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 11.053123600024264,
   "files": 20000,
@@ -365,8 +365,8 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 11.353410300042015,
   "files": 20000,
@@ -376,7 +376,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 64.20335749996593,
@@ -387,7 +387,7 @@
  {
   "scenario": "tiny",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 26.750412499997765,
@@ -398,7 +398,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 44.51070270000491,
@@ -409,7 +409,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 4.879685899999458,
@@ -420,8 +420,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 2.1672142000170425,
   "files": 8000,
@@ -431,8 +431,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 2.202141700021457,
   "files": 8000,
@@ -442,7 +442,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 4.67643540003337,
@@ -453,8 +453,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 2.1319448999711312,
   "files": 8000,
@@ -464,8 +464,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 2.1202401999616995,
   "files": 8000,
@@ -475,7 +475,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 44.8290237999754,
@@ -486,8 +486,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 2.10996630002046,
   "files": 8000,
@@ -497,8 +497,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 2.166488400020171,
   "files": 8000,
@@ -508,7 +508,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 45.535466900037136,
@@ -519,7 +519,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 4.506391800008714,
@@ -530,7 +530,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 53.643591000000015,
@@ -541,7 +541,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 8.58236149995355,
@@ -552,8 +552,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 3.6015633999486454,
   "files": 8000,
@@ -563,8 +563,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 3.4285262000048533,
   "files": 8000,
@@ -574,7 +574,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 9.10428819997469,
@@ -585,8 +585,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 3.6456037999596447,
   "files": 8000,
@@ -596,8 +596,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 3.378141699999105,
   "files": 8000,
@@ -607,7 +607,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 54.76275350002106,
@@ -618,8 +618,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 3.692276199988555,
   "files": 8000,
@@ -629,8 +629,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 3.3900507999933325,
   "files": 8000,
@@ -640,7 +640,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 54.29358360002516,
@@ -651,7 +651,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 8.81405069999164,
@@ -662,7 +662,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 61.1473409999744,
@@ -673,7 +673,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 15.407338399963919,
@@ -684,8 +684,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 7.25985239999136,
   "files": 8000,
@@ -695,8 +695,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 7.155655199952889,
   "files": 8000,
@@ -706,7 +706,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 15.466491399973165,
@@ -717,8 +717,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 7.211083200003486,
   "files": 8000,
@@ -728,8 +728,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 6.8974121999926865,
   "files": 8000,
@@ -739,7 +739,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 58.79684290004661,
@@ -750,8 +750,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 7.328362600004766,
   "files": 8000,
@@ -761,8 +761,8 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 6.8994294999865815,
   "files": 8000,
@@ -772,7 +772,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 60.09210919996258,
@@ -783,7 +783,7 @@
  {
   "scenario": "project",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 15.658905599964783,
@@ -794,7 +794,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 1.608095100033097,
@@ -805,7 +805,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 0.8790976000018418,
@@ -816,8 +816,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 0.4377667999942787,
   "files": 250,
@@ -827,8 +827,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 0.46475320000899956,
   "files": 250,
@@ -838,7 +838,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 2.170131199993193,
@@ -849,8 +849,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 0.3395196999772452,
   "files": 250,
@@ -860,8 +860,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 0.46462500002235174,
   "files": 250,
@@ -871,7 +871,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 2.812290599977132,
@@ -882,8 +882,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 0.3377252999925986,
   "files": 250,
@@ -893,8 +893,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 0.4851370000396855,
   "files": 250,
@@ -904,7 +904,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 1.6596008999622427,
@@ -915,7 +915,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 0.8885735999792814,
@@ -926,7 +926,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 1.7567928000353277,
@@ -937,7 +937,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 0.9871548000373878,
@@ -948,8 +948,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 0.3368024999508634,
   "files": 250,
@@ -959,8 +959,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 0.47157250001328066,
   "files": 250,
@@ -970,7 +970,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 0.883272200007923,
@@ -981,8 +981,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 0.49367369996616617,
   "files": 250,
@@ -992,8 +992,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 0.46911519998684525,
   "files": 250,
@@ -1003,7 +1003,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 1.8267186000011861,
@@ -1014,8 +1014,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 0.3414290000218898,
   "files": 250,
@@ -1025,8 +1025,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 0.42521979997400194,
   "files": 250,
@@ -1036,7 +1036,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 1.8361988999531604,
@@ -1047,7 +1047,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 1.0397776000318117,
@@ -1058,7 +1058,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 3.814142899995204,
@@ -1069,7 +1069,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 2.892026400018949,
@@ -1080,8 +1080,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 1.6096617000293918,
   "files": 250,
@@ -1091,8 +1091,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 1.5576529999962077,
   "files": 250,
@@ -1102,7 +1102,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 2.9438873000326566,
@@ -1113,8 +1113,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 1.615665599994827,
   "files": 250,
@@ -1124,8 +1124,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 1.564180099987425,
   "files": 250,
@@ -1135,7 +1135,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 3.970334300014656,
@@ -1146,8 +1146,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 1.61353189998772,
   "files": 250,
@@ -1157,8 +1157,8 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 1.5645793000003323,
   "files": 250,
@@ -1168,7 +1168,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 4.039411599980667,
@@ -1179,7 +1179,7 @@
  {
   "scenario": "photos",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 2.940137700003106,
@@ -1190,7 +1190,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 9.816968499973882,
@@ -1201,7 +1201,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 1.0260245999670587,
@@ -1212,8 +1212,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 0.8843286999617703,
   "files": 2,
@@ -1223,8 +1223,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 10.682875800004695,
   "files": 2,
@@ -1234,7 +1234,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 1.0237030999851413,
@@ -1245,8 +1245,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 11.55488350003725,
   "files": 2,
@@ -1256,8 +1256,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 10.629871000011917,
   "files": 2,
@@ -1267,7 +1267,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 0.9609120999812149,
@@ -1278,8 +1278,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 9.511249199975282,
   "files": 2,
@@ -1289,8 +1289,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 0.837501100031659,
   "files": 2,
@@ -1300,7 +1300,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 1.2113409000448883,
@@ -1311,7 +1311,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 12.237337200029287,
@@ -1322,7 +1322,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 0.9653604999766685,
@@ -1333,7 +1333,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 0.8494894999894314,
@@ -1344,8 +1344,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 0.7875218000262976,
   "files": 2,
@@ -1355,8 +1355,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 0.7458306000335142,
   "files": 2,
@@ -1366,7 +1366,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 0.8867956000030972,
@@ -1377,8 +1377,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 0.629619300016202,
   "files": 2,
@@ -1388,8 +1388,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 0.6385708000161685,
   "files": 2,
@@ -1399,7 +1399,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 1.117901899968274,
@@ -1410,8 +1410,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 0.6372800000244752,
   "files": 2,
@@ -1421,8 +1421,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 0.5870078000007197,
   "files": 2,
@@ -1432,7 +1432,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 1.010020199988503,
@@ -1443,7 +1443,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 0.8847077999962494,
@@ -1454,7 +1454,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 3.4824764000368305,
@@ -1465,7 +1465,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 3.4230652000405826,
@@ -1476,8 +1476,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 2.2039771999698132,
   "files": 2,
@@ -1487,8 +1487,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 2.1505653000203893,
   "files": 2,
@@ -1498,7 +1498,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 3.4755718000233173,
@@ -1509,8 +1509,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 2.1620250000269152,
   "files": 2,
@@ -1520,8 +1520,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 2.259499399980996,
   "files": 2,
@@ -1531,7 +1531,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 3.656278399983421,
@@ -1542,8 +1542,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 2.170266100030858,
   "files": 2,
@@ -1553,8 +1553,8 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 2.2064063999569044,
   "files": 2,
@@ -1564,7 +1564,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 3.492279199999757,
@@ -1575,7 +1575,7 @@
  {
   "scenario": "large",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 3.5757109000114724,
@@ -1586,7 +1586,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 4.053005299996585,
@@ -1597,7 +1597,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 0.44007730000885203,
@@ -1608,8 +1608,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 0.28412170003866777,
   "files": 1000,
@@ -1619,8 +1619,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 0.33457430003909394,
   "files": 1000,
@@ -1630,7 +1630,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 0.48947160004172474,
@@ -1641,8 +1641,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 0.28473790001589805,
   "files": 1000,
@@ -1652,8 +1652,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 0.32911450002575293,
   "files": 1000,
@@ -1663,7 +1663,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 3.8216966000036336,
@@ -1674,8 +1674,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 0.2814465000410564,
   "files": 1000,
@@ -1685,8 +1685,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 0.28850249998504296,
   "files": 1000,
@@ -1696,7 +1696,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 4.4682651000330225,
@@ -1707,7 +1707,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 0.49990639998577535,
@@ -1718,7 +1718,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 4.6801990999956615,
@@ -1729,7 +1729,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 0.742806299997028,
@@ -1740,8 +1740,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 0.4904218000010587,
   "files": 1000,
@@ -1751,8 +1751,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 0.4887836000416428,
   "files": 1000,
@@ -1762,7 +1762,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 0.6481536000501364,
@@ -1773,8 +1773,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 0.49766759999329224,
   "files": 1000,
@@ -1784,8 +1784,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 0.4974950000178069,
   "files": 1000,
@@ -1795,7 +1795,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 4.249503200000618,
@@ -1806,8 +1806,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 0.4845883999951184,
   "files": 1000,
@@ -1817,8 +1817,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 0.5394734999863431,
   "files": 1000,
@@ -1828,7 +1828,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 4.795951000007335,
@@ -1839,7 +1839,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 0.7026126999990083,
@@ -1850,7 +1850,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 5.141050000034738,
@@ -1861,7 +1861,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 1.2033028000150807,
@@ -1872,8 +1872,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 0.5455622000154108,
   "files": 1000,
@@ -1883,8 +1883,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 0.5404272999730892,
   "files": 1000,
@@ -1894,7 +1894,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 0.9954994000145234,
@@ -1905,8 +1905,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 0.49470179999480024,
   "files": 1000,
@@ -1916,8 +1916,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 0.5411003999761306,
   "files": 1000,
@@ -1927,7 +1927,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 4.361507699999493,
@@ -1938,8 +1938,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 0.5427649000193924,
   "files": 1000,
@@ -1949,8 +1949,8 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 0.5374494999996386,
   "files": 1000,
@@ -1960,7 +1960,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 5.009574999974575,
@@ -1971,7 +1971,7 @@
  {
   "scenario": "deep",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 1.316801699984353,
@@ -1982,7 +1982,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 37.581329399952665,
@@ -1993,7 +1993,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 0.4175839999807067,
@@ -2004,8 +2004,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 0.3502378999837674,
   "files": 8000,
@@ -2015,8 +2015,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 0.2922723999945447,
   "files": 8000,
@@ -2026,7 +2026,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 0.4187887000152841,
@@ -2037,8 +2037,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 0.3158285999670625,
   "files": 8000,
@@ -2048,8 +2048,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 0.2801058000186458,
   "files": 8000,
@@ -2059,7 +2059,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 36.91379100002814,
@@ -2070,8 +2070,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 0.3247235000017099,
   "files": 8000,
@@ -2081,8 +2081,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "D:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 0.3133282999624498,
   "files": 8000,
@@ -2092,7 +2092,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 38.54251870000735,
@@ -2103,7 +2103,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 D: NVMe CT500P3SSD8 (NVMe)",
-  "dst_root": "D:\\ParaCopyBench\\dst",
+  "dst_root": "D:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 0.38071759999729693,
@@ -2114,7 +2114,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 47.149026400002185,
@@ -2125,7 +2125,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 0.5597338000079617,
@@ -2136,8 +2136,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 0.31026869994821027,
   "files": 8000,
@@ -2147,8 +2147,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 0.30831539997598156,
   "files": 8000,
@@ -2158,7 +2158,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 0.468993499991484,
@@ -2169,8 +2169,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 0.3308421000256203,
   "files": 8000,
@@ -2180,8 +2180,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 0.3027138000470586,
   "files": 8000,
@@ -2191,7 +2191,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 45.741057400009595,
@@ -2202,8 +2202,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 0.3272591999848373,
   "files": 8000,
@@ -2213,8 +2213,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "C:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 0.3157791999983601,
   "files": 8000,
@@ -2224,7 +2224,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 45.380722900037654,
@@ -2235,7 +2235,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 C: NVMe WD PC SN560 SDDPNQE-1T00-1102 (NVMe)",
-  "dst_root": "C:\\ParaCopyBench\\dst",
+  "dst_root": "C:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 0.5210779999615625,
@@ -2246,7 +2246,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 1,
   "seconds": 49.94652340002358,
@@ -2257,7 +2257,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 1,
   "seconds": 0.490952699969057,
@@ -2268,8 +2268,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 1,
   "seconds": 0.2956963000469841,
   "files": 8000,
@@ -2279,8 +2279,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 1,
   "seconds": 0.302171699993778,
   "files": 8000,
@@ -2290,7 +2290,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 2,
   "seconds": 0.35800160001963377,
@@ -2301,8 +2301,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 2,
   "seconds": 0.30595399998128414,
   "files": 8000,
@@ -2312,8 +2312,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 2,
   "seconds": 0.2916428999742493,
   "files": 8000,
@@ -2323,7 +2323,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 2,
   "seconds": 51.289467499998864,
@@ -2334,8 +2334,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-8",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-8",
   "run": 3,
   "seconds": 0.3178260999848135,
   "files": 8000,
@@ -2345,8 +2345,8 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
-  "engine": "paracopy-32",
+  "dst_root": "G:\\RocketCopyBench\\dst",
+  "engine": "rocketcopy-32",
   "run": 3,
   "seconds": 0.3193961000069976,
   "files": 8000,
@@ -2356,7 +2356,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "explorer",
   "run": 3,
   "seconds": 52.887144099979196,
@@ -2367,7 +2367,7 @@
  {
   "scenario": "resync",
   "route": "D: NVMe CT500P3SSD8 (NVMe) \u2192 G: Realtek RTL9210CN NVME (USB)",
-  "dst_root": "G:\\ParaCopyBench\\dst",
+  "dst_root": "G:\\RocketCopyBench\\dst",
   "engine": "robocopy",
   "run": 3,
   "seconds": 0.47048320004250854,

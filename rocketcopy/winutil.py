@@ -148,14 +148,14 @@ def launch_command() -> list[str]:
     pyw = os.path.join(os.path.dirname(exe), "pythonw.exe")
     if os.path.exists(pyw):
         exe = pyw
-    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "ParaCopy.pyw")
+    script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "RocketCopy.pyw")
     return [exe, script]
 
 
 def icon_path() -> str:
     """The app icon, also inside a single-file .exe (unpacked to sys._MEIPASS)."""
     base = getattr(sys, "_MEIPASS", os.path.dirname(os.path.abspath(__file__)))
-    sub = os.path.join("paracopy", "assets") if hasattr(sys, "_MEIPASS") else "assets"
+    sub = os.path.join("rocketcopy", "assets") if hasattr(sys, "_MEIPASS") else "assets"
     return os.path.join(base, sub, "app.ico")
 
 
@@ -195,11 +195,50 @@ def install_context_menu() -> None:
             winreg.SetValueEx(k, "", 0, winreg.REG_SZ, command)
 
 
-def uninstall_context_menu() -> None:
+def _delete_keys(keys) -> None:
     import winreg
-    for key, _text, _command in context_menu_entries():
+    for key in keys:
         for sub in (key + r"\command", key):
             try:
                 winreg.DeleteKey(winreg.HKEY_CURRENT_USER, sub)
             except OSError:
                 pass
+
+
+def uninstall_context_menu() -> None:
+    _delete_keys(key for key, _text, _command in context_menu_entries())
+
+
+# ------------------------------------------- moving over from the old name ---
+
+OLD_NAME = "ParaCopy"  # what the app was called before 0.3.0
+_OLD_KEYS = [rf"Software\Classes\Directory\shell\{OLD_NAME}",
+             rf"Software\Classes\Directory\Background\shell\{OLD_NAME}"]
+
+
+def migrate_from_old_name(settings_path: str) -> None:
+    """Carry over what the app had under its old name, once:
+    - copy the old settings file if there is no new one yet;
+    - replace old Explorer menu entries with new ones, so Explorer does not
+      show both (the old ones point at the old program)."""
+    old_settings = os.path.join(os.path.dirname(os.path.dirname(settings_path)), OLD_NAME,
+                                os.path.basename(settings_path))
+    if not os.path.exists(settings_path) and os.path.exists(old_settings):
+        try:
+            import shutil
+            os.makedirs(os.path.dirname(settings_path), exist_ok=True)
+            shutil.copy2(old_settings, settings_path)
+        except OSError:
+            pass
+    try:
+        import winreg
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _OLD_KEYS[0]):
+            had_old_menu = True
+    except (ImportError, OSError):
+        had_old_menu = False
+    if had_old_menu:
+        try:
+            _delete_keys(_OLD_KEYS)
+            install_context_menu()
+        except OSError:
+            pass

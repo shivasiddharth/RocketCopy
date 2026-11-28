@@ -11,8 +11,8 @@ Drives:
 - **G:**: NVMe SSD in a USB enclosure (Realtek RTL9210)
 
 Engines: **Explorer** = Windows' built-in Shell copy engine (what Explorer's copy
-dialog uses), **robocopy** = robocopy defaults (1 thread), **ParaCopy 8/32** =
-ParaCopy with 8 or 32 threads. Times are medians of 3 runs, in seconds.
+dialog uses), **robocopy** = robocopy defaults (1 thread), **RocketCopy 8/32** =
+RocketCopy with 8 or 32 threads. Times are medians of 3 runs, in seconds.
 
 ## Summary
 
@@ -25,13 +25,13 @@ ParaCopy with 8 or 32 threads. Times are medians of 3 runs, in seconds.
 | 2 large files (2 GB) | inconclusive* | **1.6×** | **1.6×** |
 | Re-copy onto an identical copy (8,000 files) | **129×** | **148×** | **170×** |
 
-ParaCopy's best time compared with Explorer's engine, per scenario and route.
+RocketCopy's best time compared with Explorer's engine, per scenario and route.
 
 ## Detailed times (seconds)
 
 ### D: → D: (same NVMe SSD)
 
-| Scenario | Explorer | robocopy | ParaCopy 8 | ParaCopy 32 |
+| Scenario | Explorer | robocopy | RocketCopy 8 | RocketCopy 32 |
 |---|---|---|---|---|
 | 20,000 tiny files | 57.04 | 11.55 | **4.59** | 4.60 |
 | 8,000-file source tree | 44.83 | 4.68 | **2.13** | 2.17 |
@@ -42,7 +42,7 @@ ParaCopy's best time compared with Explorer's engine, per scenario and route.
 
 ### D: → C: (NVMe to NVMe)
 
-| Scenario | Explorer | robocopy | ParaCopy 8 | ParaCopy 32 |
+| Scenario | Explorer | robocopy | RocketCopy 8 | RocketCopy 32 |
 |---|---|---|---|---|
 | 20,000 tiny files | 63.99 | 17.73 | 9.22 | **8.16** |
 | 8,000-file source tree | 54.29 | 8.81 | 3.65 | **3.39** |
@@ -53,7 +53,7 @@ ParaCopy's best time compared with Explorer's engine, per scenario and route.
 
 ### D: → G: (NVMe to USB NVMe)
 
-| Scenario | Explorer | robocopy | ParaCopy 8 | ParaCopy 32 |
+| Scenario | Explorer | robocopy | RocketCopy 8 | RocketCopy 32 |
 |---|---|---|---|---|
 | 20,000 tiny files | 68.82 | 26.96 | **11.48** | 11.55 |
 | 8,000-file source tree | 60.09 | 15.47 | 7.26 | **6.90** |
@@ -65,21 +65,21 @@ ParaCopy's best time compared with Explorer's engine, per scenario and route.
 ## What the numbers say
 
 - **Many small files is where the gain is.** Explorer's engine spends about
-  3 ms per file; ParaCopy spends 0.2–0.6 ms. That is the difference between
+  3 ms per file; RocketCopy spends 0.2–0.6 ms. That is the difference between
   about a day and about 1.5 hours for the 10-million-file folder that started
   this project.
-- **Re-copying is almost free.** ParaCopy skips identical files; Explorer
+- **Re-copying is almost free.** RocketCopy skips identical files; Explorer
   rewrites every one. Re-running a copy to pick up changes took 0.3 s instead of
   38–51 s.
 - **8 threads is usually enough.** 32 threads was only slightly faster on
   NVMe-to-NVMe copies and no faster to the USB drive. Use 8 for USB and hard
   drives; 16–32 for internal SSDs.
-- **Large files gain little**, because the disk's speed is the limit. ParaCopy is
+- **Large files gain little**, because the disk's speed is the limit. RocketCopy is
   about 1.6× faster across drives.
 
 \* **Large files on D: → D: are inconclusive.** Roughly one run in four took about
 10 s instead of about 1 s while the SSD flushed its write cache, and this hit
-every engine: Explorer (run 1), ParaCopy 32 (runs 1 and 2), ParaCopy 8 (runs 2
+every engine: Explorer (run 1), RocketCopy 32 (runs 1 and 2), RocketCopy 8 (runs 2
 and 3) and robocopy (run 3). With 3 runs, the median depends on which engine
 happened to land on a flush. Every engine's fastest run was 0.8–1.0 s.
 

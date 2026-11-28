@@ -1,22 +1,28 @@
 [project]
-# "paracopy" on PyPI is an unrelated project, so the install name differs.
-# The app, the Python package and the command are all still ParaCopy/paracopy.
-name = "paracopy-win"
-version = "0.2.0"
+name = "rocketcopy"
+version = "0.3.0"
 description = "A GUI for fast, multithreaded folder copies on Windows, using robocopy as the engine."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = []
+# pip cannot refuse to install by operating system; this labels the package as
+# Windows-only, and the app itself checks at startup.
+classifiers = [
+    "Operating System :: Microsoft :: Windows",
+    "Environment :: Win32 (MS Windows)",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Filesystems",
+]
 
 [project.gui-scripts]
-paracopy = "paracopy.gui:main"
+rocketcopy = "rocketcopy.gui:main"
 
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["paracopy"]
+packages = ["rocketcopy"]
 
 [tool.setuptools.package-data]
-paracopy = ["assets/*.ico"]
+rocketcopy = ["assets/*.ico"]

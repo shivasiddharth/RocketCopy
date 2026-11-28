@@ -1,16 +1,17 @@
 import msvcrt
 import os
+import shutil
 import tempfile
 import threading
 import time
 import unittest
 
-from paracopy import drives, winutil
-from paracopy.engine import (CopyOptions, RetryJob, RobocopyRun, build_args, failed_paths,
+from rocketcopy import drives, winutil
+from rocketcopy.engine import (CopyOptions, RetryJob, RobocopyRun, build_args, failed_paths,
                              retry_options)
-from paracopy.gui import clean_cli_path
-from paracopy.progress import RateMeter, eta_seconds, plural, progress_fraction
-from paracopy.verify import verify_trees
+from rocketcopy.gui import clean_cli_path
+from rocketcopy.progress import RateMeter, eta_seconds, plural, progress_fraction
+from rocketcopy.verify import verify_trees
 
 
 def write(path, data=b"x"):
@@ -264,7 +265,7 @@ class ShellTests(unittest.TestCase):
     def test_install_and_remove_in_a_scratch_key(self):
         import winreg
         saved = winutil._KEY_FOLDER, winutil._KEY_BACKGROUND
-        base = r"Software\ParaCopyTest"
+        base = r"Software\RocketCopyTest"
         winutil._KEY_FOLDER, winutil._KEY_BACKGROUND = base + r"\folder", base + r"\background"
         try:
             winutil.install_context_menu()
@@ -279,6 +280,75 @@ class ShellTests(unittest.TestCase):
                 winreg.DeleteKey(winreg.HKEY_CURRENT_USER, base)
             except OSError:
                 pass
+
+
+class MigrationTests(unittest.TestCase):
+    """Moving over from the app's old name (ParaCopy)."""
+
+    def setUp(self):
+        import winreg
+        self.winreg = winreg
+        self.base = r"Software\RocketCopyMigrationTest"
+        self.saved = winutil._KEY_FOLDER, winutil._KEY_BACKGROUND, winutil._OLD_KEYS
+        winutil._KEY_FOLDER = self.base + r"\new_folder"
+        winutil._KEY_BACKGROUND = self.base + r"\new_background"
+        winutil._OLD_KEYS = [self.base + r"\old_folder", self.base + r"\old_background"]
+        self.tmp = tempfile.mkdtemp()
+        self.new_settings = os.path.join(self.tmp, "RocketCopy", "settings.json")
+        self.old_settings = os.path.join(self.tmp, "ParaCopy", "settings.json")
+
+    def tearDown(self):
+        winutil._KEY_FOLDER, winutil._KEY_BACKGROUND, winutil._OLD_KEYS = self.saved
+        winutil._delete_keys([self.base + r"\new_folder", self.base + r"\new_background",
+                              self.base + r"\old_folder", self.base + r"\old_background"])
+        try:
+            self.winreg.DeleteKey(self.winreg.HKEY_CURRENT_USER, self.base)
+        except OSError:
+            pass
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def _write(self, path, text):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(text)
+
+    def test_old_settings_are_copied_once(self):
+        self._write(self.old_settings, '{"mode": "mirror"}')
+        winutil.migrate_from_old_name(self.new_settings)
+        with open(self.new_settings, encoding="utf-8") as f:
+            self.assertEqual(f.read(), '{"mode": "mirror"}')
+        # An existing new settings file is never overwritten.
+        self._write(self.old_settings, '{"mode": "copy"}')
+        winutil.migrate_from_old_name(self.new_settings)
+        with open(self.new_settings, encoding="utf-8") as f:
+            self.assertEqual(f.read(), '{"mode": "mirror"}')
+
+    def test_nothing_to_migrate(self):
+        winutil.migrate_from_old_name(self.new_settings)
+        self.assertFalse(os.path.exists(self.new_settings))
+        self.assertFalse(winutil.context_menu_installed())
+
+    def test_old_menu_is_replaced(self):
+        for key in winutil._OLD_KEYS:
+            with self.winreg.CreateKey(self.winreg.HKEY_CURRENT_USER, key + r"\command") as k:
+                self.winreg.SetValueEx(k, "", 0, self.winreg.REG_SZ, "old.exe")
+        winutil.migrate_from_old_name(self.new_settings)
+        self.assertTrue(winutil.context_menu_installed())
+        for key in winutil._OLD_KEYS:
+            with self.assertRaises(OSError):
+                self.winreg.OpenKey(self.winreg.HKEY_CURRENT_USER, key)
+
+
+class PlatformTests(unittest.TestCase):
+    def test_refuses_to_start_off_windows(self):
+        from unittest import mock
+        from rocketcopy import gui
+        with mock.patch.object(gui.sys, "platform", "linux"), \
+                mock.patch.object(gui.tk, "Tk", side_effect=gui.tk.TclError("no display")), \
+                mock.patch("sys.stderr"):
+            with self.assertRaises(SystemExit) as cm:
+                gui.main([])
+        self.assertEqual(cm.exception.code, 1)
 
 
 if __name__ == "__main__":

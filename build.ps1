@@ -1,4 +1,4 @@
-# Builds dist\ParaCopy.exe: one file, no installer, no Python needed on the
+# Builds dist\RocketCopy.exe: one file, no installer, no Python needed on the
 # target PC. Installs PyInstaller into a private build environment (build\venv)
 # so nothing is added to your normal Python.
 #
@@ -15,15 +15,15 @@ if (-not (Test-Path "$venv\Scripts\python.exe")) {
 
 # Full paths: with --specpath, PyInstaller resolves relative paths against the
 # spec folder (build\), not this folder.
-$icon = Join-Path $PSScriptRoot "paracopy\assets\app.ico"
+$icon = Join-Path $PSScriptRoot "rocketcopy\assets\app.ico"
 & "$venv\Scripts\python.exe" -m PyInstaller `
     --noconfirm --clean --onefile --windowed `
-    --name ParaCopy `
+    --name RocketCopy `
     --icon $icon `
-    --add-data "$icon;paracopy\assets" `
+    --add-data "$icon;rocketcopy\assets" `
     --distpath dist --workpath build\pyinstaller --specpath build `
-    (Join-Path $PSScriptRoot "ParaCopy.pyw")
+    (Join-Path $PSScriptRoot "RocketCopy.pyw")
 
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
-$exe = Get-Item dist\ParaCopy.exe
+$exe = Get-Item dist\RocketCopy.exe
 "Built {0} ({1:N1} MB)" -f $exe.FullName, ($exe.Length / 1MB)

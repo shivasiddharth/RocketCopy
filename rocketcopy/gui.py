@@ -1,4 +1,4 @@
-"""ParaCopy desktop GUI (tkinter, standard library only)."""
+"""RocketCopy desktop GUI (tkinter, standard library only)."""
 from __future__ import annotations
 
 import argparse
@@ -910,16 +910,30 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     return ap.parse_args(argv)
 
 
+NOT_WINDOWS = (f"{APP_NAME} needs Windows: it copies with robocopy, which is part of Windows "
+               "and is not available on this system.")
+
+
 def main(argv: Optional[list[str]] = None) -> None:
     args = parse_args(argv)
-    if sys.platform == "win32":
+    if sys.platform != "win32":
+        print(NOT_WINDOWS, file=sys.stderr)
         try:
-            import ctypes
-            ctypes.windll.shcore.SetProcessDpiAwareness(1)
-            # Own taskbar identity, so the taskbar shows this app rather than Python.
-            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_NAME)
-        except (AttributeError, OSError):
+            root = tk.Tk()
+            root.withdraw()
+            messagebox.showerror(APP_NAME, NOT_WINDOWS)
+            root.destroy()
+        except tk.TclError:  # no display
             pass
+        sys.exit(1)
+    try:
+        import ctypes
+        ctypes.windll.shcore.SetProcessDpiAwareness(1)
+        # Own taskbar identity, so the taskbar shows this app rather than Python.
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_NAME)
+    except (AttributeError, OSError):
+        pass
+    winutil.migrate_from_old_name(SETTINGS_PATH)
     root = tk.Tk()
     root.title(APP_NAME)
     try:

@@ -207,7 +207,7 @@ class RobocopyRun:
         # pre-existing file from the start, which a reader already open on it misses.
         self._temp_dir = None
         if opts.log_file is None:
-            self._temp_dir = tempfile.mkdtemp(prefix="paracopy-")
+            self._temp_dir = tempfile.mkdtemp(prefix="rocketcopy-")
             self.log_path = os.path.join(self._temp_dir, "robocopy.log")
         else:
             self.log_path = opts.log_file
