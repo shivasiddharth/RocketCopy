@@ -15,6 +15,7 @@ from .engine import CopyOptions, RetryJob, describe_exit_code
 from .paste import describe_items, do_renames, first_existing, plan_paste, read_clipboard
 from .progress import RateMeter, eta_seconds, fmt_bytes, fmt_duration, plural, progress_fraction
 from .scan import ScanResult, scan_tree
+from .tray import TrayIcon
 
 POLL_MS = 200
 
@@ -46,6 +47,9 @@ class PasteWindow(ttk.Frame):
         self.instant: list = []
         self.skipped: list = []
         self._prep: Optional[tuple] = None
+        self._tray_icon: Optional[TrayIcon] = None  # made once the window exists
+        self._tray_at = 0.0
+        self._tray_off: Optional[str] = None
 
         verb = "Moving" if move else "Copying"
         dest_name = os.path.basename(dest.rstrip("\\/")) or dest
@@ -224,6 +228,14 @@ class PasteWindow(ttk.Frame):
             self.labels["Time"].config(text=f"{fmt_duration(job.elapsed)} elapsed")
         self.labels["Speed"].config(text="paused" if job.paused else
                                     f"{fmt_bytes(cbps)}/s   ({fps:,.0f} files/s)")
+        verb = "Moving" if self.move else "Copying"
+        if job.paused:
+            self._tray_progress("Paused")
+        elif t.done and not t.cancelled and t.files:
+            self._tray_progress(f"{verb} {fmt_bytes(st.processed_bytes)} of {fmt_bytes(t.bytes)} "
+                                f"({fmt_bytes(cbps)}/s), {frac * 100:.0f}%")
+        else:
+            self._tray_progress(f"{verb} {fmt_bytes(st.processed_bytes)} ({fmt_bytes(cbps)}/s)…")
         if st.current:
             self.l_current.config(text=st.current)
         for code, what, msg in st.errors[self.shown_errors:]:
@@ -292,6 +304,27 @@ class PasteWindow(ttk.Frame):
         if self.settings.get("notify", True):
             winutil.play_sound(ok)
             winutil.flash_taskbar(self.root)
+            verb = "Move" if self.move else "Paste"
+            self.tray.notify(f"{verb} finished" if ok else f"{verb} finished with problems",
+                             f"Into “{os.path.basename(self.dest.rstrip(chr(92) + '/')) or self.dest}”. "
+                             + text, warning=not ok)
+            self._tray_off = self.after(30_000, self.tray.remove)
+        else:
+            self.tray.remove()
+
+    @property
+    def tray(self) -> TrayIcon:
+        if self._tray_icon is None:
+            self._tray_icon = TrayIcon(self.root)
+        return self._tray_icon
+
+    def _tray_progress(self, tip: str) -> None:
+        """Progress in the tray icon's tooltip, at most once a second."""
+        now = time.monotonic()
+        if self.tray.visible and now - self._tray_at < 1.0:
+            return
+        self._tray_at = now
+        self.tray.show(tip)
 
     def retry(self) -> None:
         """Run the jobs again: robocopy skips what is already there, so only
@@ -316,6 +349,8 @@ class PasteWindow(ttk.Frame):
             self.job.cancel()
         if self.awake:
             winutil.keep_awake(False)
+        if self._tray_icon:
+            self._tray_icon.remove()
         self.root.destroy()
 
 

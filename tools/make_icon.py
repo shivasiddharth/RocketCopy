@@ -1,202 +1,209 @@
-"""Draws RocketCopy's icon and writes rocketcopy/assets/app.ico (plus PNGs).
+"""Builds RocketCopy's icons and images from the design sheet art/icon-sheet.png.
 
-The mark: the familiar "copy" symbol (two overlapping pages) with speed
-lines trailing behind it, white on a blue rounded square: fast copying.
+The sheet shows two forms of the mark, and this keeps to them:
 
-The design is described in 256 units. Small sizes snap every edge to whole
-pixels and drop details that would only blur (the page's text lines, the
-folded corner), so the icon stays sharp in the title bar (16 px) and the
-taskbar (24-32 px). Needs Pillow (a development tool; the app does not):
+- the free-standing rocket with its document (the sheet's taskbar and tray
+  icon) for every small size: title bar, taskbar, tray, notifications,
+  desktop shortcut and Start menu (16-96 px);
+- the blue tile with the name (the sheet's program icon) for the large sizes
+  Explorer shows in its big icon views (128 and 256 px), and for the setup
+  window and the README header.
 
-    python tools/make_icon.py            # writes the icon
-    python tools/make_icon.py --preview out.png [variant ...]
+Writes:
+    rocketcopy/assets/app.ico        all sizes, used by the .exe and windows
+    rocketcopy/assets/app-256.png    the tile (setup window)
+    rocketcopy/assets/app-32.png     the small mark
+    docs/banner.png                  README header, 1280 x 400
+    docs/social-preview.png          GitHub social preview, 1280 x 640
+
+Needs Pillow and NumPy (development tools; the app itself uses neither):
+
+    python tools/make_icon.py
+    python tools/make_icon.py --preview out.png
 """
 from __future__ import annotations
 
 import os
 import sys
 
-from PIL import Image, ImageChops, ImageDraw
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.join(os.path.dirname(HERE), "rocketcopy", "assets")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SHEET = os.path.join(ROOT, "art", "icon-sheet.png")
+ASSETS = os.path.join(ROOT, "rocketcopy", "assets")
+DOCS = os.path.join(ROOT, "docs")
 
-SS = 8  # supersampling factor
-TOP_LEFT = (56, 189, 248)      # sky blue
-BOTTOM_RIGHT = (37, 70, 214)   # deep blue
-INK = (37, 99, 235)            # blue used on the white page
-SIZES = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
+# Where the two forms sit on the sheet (pixels), measured from it.
+TILE_BOX = (181, 39, 634, 494)       # blue tile, without its drop shadow
+TILE_RADIUS = 100                    # its corners are circles of this radius
+MARK_BOX = (1234, 237, 1393, 395)    # free-standing rocket (tray icon)
 
-# Each variant: pages as (x0, y0, x1, y1) in 256 units, speed lines as
-# (y, x0, x1, opacity), and what to print on the front page.
-VARIANTS = {
-    # Pages to the right, three speed lines trailing on the left.
-    "streak": dict(back=(100, 40, 186, 150), front=(134, 92, 220, 214),
-                   lines=[(92, 40, 82, 0.7), (132, 22, 82, 1.0), (172, 46, 82, 0.7)],
-                   mark="text"),
-    # Centred pages with a forward double chevron on the front page.
-    "chevron": dict(back=(52, 36, 160, 168), front=(96, 88, 204, 220),
-                    lines=[], mark="chevron"),
-    # Speed lines and a chevron on the front page.
-    "streak-chevron": dict(back=(100, 40, 186, 150), front=(134, 92, 220, 214),
-                           lines=[(92, 40, 82, 0.7), (132, 22, 82, 1.0), (172, 46, 82, 0.7)],
-                           mark="chevron"),
-}
-DEFAULT = "chevron"
+SMALL = [16, 20, 24, 32, 40, 48, 64, 96]   # from the free-standing mark
+LARGE = [128, 256]                         # from the tile
+
+DEEP_BLUE = (12, 44, 140)
+NIGHT_BLUE = (6, 22, 84)
 
 
-def gradient(n: int) -> Image.Image:
-    k = 128  # a smooth gradient needs no more; scaled up afterwards
-    g = Image.new("RGB", (k, k))
-    px = g.load()
-    for y in range(k):
-        for x in range(k):
-            t = (x + y) / (2 * (k - 1))
-            px[x, y] = tuple(round(a + (b - a) * t) for a, b in zip(TOP_LEFT, BOTTOM_RIGHT))
-    return g.resize((n, n), Image.BILINEAR)
+def load_sheet() -> Image.Image:
+    return Image.open(SHEET).convert("RGB")
 
 
-def draw(size: int, variant: str = DEFAULT) -> Image.Image:
-    v = VARIANTS[variant]
-    k = size / 256
-    small = size < 40          # snap to pixels, fewer details
-    n = size * SS
+def tile(sheet: Image.Image) -> Image.Image:
+    """The program tile, cut out along its rounded corners (anti-aliased)."""
+    crop = sheet.crop(TILE_BOX).convert("RGBA")
+    w, h = crop.size
+    ss = 4
+    mask = Image.new("L", (w * ss, h * ss), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * ss - 1, h * ss - 1),
+                                           radius=TILE_RADIUS * ss, fill=255)
+    crop.putalpha(mask.resize((w, h), Image.LANCZOS))
+    return crop
 
-    def px(u: float) -> float:
-        """256 units -> supersampled pixels, snapped to whole pixels when small."""
-        p = u * k
-        return (round(p) if small else p) * SS
 
-    def box(b):
-        return tuple(px(c) for c in b)
+def mark(sheet: Image.Image) -> Image.Image:
+    """The free-standing rocket, with the sheet's white background removed.
 
-    def thick(u: float, minimum: int = 1) -> float:
-        p = u * k
-        return (max(minimum, round(p)) if small else p) * SS
+    The background is found by flooding near-white pixels in from the edges,
+    so the white rocket body (inside its dark outline) stays opaque. Edge
+    pixels get partial transparency, with the white blended out of them."""
+    rgb = np.asarray(sheet.crop(MARK_BOX)).astype(float)
+    h, w, _ = rgb.shape
+    whiteness = 255 - rgb.min(axis=2)            # 0 = pure white
+    near_white = whiteness < 48
+    bg = np.zeros((h, w), bool)
+    stack = [(y, x) for y in range(h) for x in (0, w - 1)] + [(y, x) for x in range(w) for y in (0, h - 1)]
+    while stack:
+        y, x = stack.pop()
+        if 0 <= y < h and 0 <= x < w and not bg[y, x] and near_white[y, x]:
+            bg[y, x] = True
+            stack += [(y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)]
+    # Alpha: 0 in the background; on the rim next to it, as much as the
+    # pixel differs from white; 1 inside.
+    alpha = np.ones((h, w))
+    alpha[bg] = 0
+    grown = Image.fromarray((bg * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
+    rim = (np.asarray(grown) > 0) & ~bg
+    alpha[rim] = np.clip(whiteness[rim] / 110.0, 0, 1)
+    # Remove the white the rim pixels were blended with.
+    a = np.where(alpha > 0.01, alpha, 1)[..., None]
+    fg = np.clip((rgb - 255 * (1 - a)) / a, 0, 255)
+    out = np.dstack([fg, alpha * 255]).astype(np.uint8)
+    img = Image.fromarray(out, "RGBA")
+    return img.crop(img.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
 
-    # Background: gradient clipped to a rounded square.
-    m = 0 if small else 10 * k * SS
-    radius = max(2, round(52 * k)) * SS if small else 52 * k * SS
-    bg = Image.new("L", (n, n), 0)
-    ImageDraw.Draw(bg).rounded_rectangle((m, m, n - 1 - m, n - 1 - m), radius=radius, fill=255)
-    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
-    img.paste(gradient(n), (0, 0), bg)
 
-    white = Image.new("RGBA", (n, n), (255, 255, 255, 255))
-    page_r = thick(14, 1) if size >= 24 else SS * 0.75
-    gap = thick(9, 1)
-
-    # Back page, cut away around the front page so the two read as separate.
-    back = Image.new("L", (n, n), 0)
-    ImageDraw.Draw(back).rounded_rectangle(box(v["back"]), radius=page_r, fill=150)
-    fx0, fy0, fx1, fy1 = box(v["front"])
-    cut = Image.new("L", (n, n), 0)
-    ImageDraw.Draw(cut).rounded_rectangle((fx0 - gap, fy0 - gap, fx1 + gap, fy1 + gap),
-                                          radius=page_r + gap, fill=255)
-    back = ImageChops.subtract(back, cut)
-    img.paste(white, (0, 0), back)
-
-    # Front page, with a folded top-right corner on larger sizes.
-    front = Image.new("L", (n, n), 0)
-    d = ImageDraw.Draw(front)
-    d.rounded_rectangle((fx0, fy0, fx1, fy1), radius=page_r, fill=255)
-    fold = thick(30) if size >= 32 else 0
-    if fold:
-        d.polygon([(fx1 - fold, fy0 - 1), (fx1 + 1, fy0 - 1), (fx1 + 1, fy0 + fold)], fill=0)
-    img.paste(white, (0, 0), front)
-    if fold:
-        flap = Image.new("L", (n, n), 0)
-        ImageDraw.Draw(flap).polygon([(fx1 - fold, fy0), (fx1 - fold, fy0 + fold), (fx1, fy0 + fold)], fill=255)
-        img.paste(Image.new("RGBA", (n, n), (191, 219, 254, 255)), (0, 0), flap)
-
-    # What is printed on the front page.
-    ink = Image.new("RGBA", (n, n), INK + (255,))
-    mark = Image.new("L", (n, n), 0)
-    d = ImageDraw.Draw(mark)
-    pw, ph = fx1 - fx0, fy1 - fy0
-    if v["mark"] == "text" and size >= 32:
-        t = thick(11)
-        for i, frac in enumerate((0.72, 0.6, 0.42)):
-            y = fy0 + ph * (0.42 + 0.2 * i)
-            x0 = fx0 + pw * 0.18
-            d.rounded_rectangle((x0, y - t / 2, x0 + pw * frac, y + t / 2), radius=t / 2, fill=255)
-    elif v["mark"] == "chevron" and size >= 40:
-        t = thick(15, 1)
-        cy = fy0 + ph * 0.56
-        h = ph * 0.2
-        for cx in (fx0 + pw * 0.38, fx0 + pw * 0.62):
-            d.line([(cx - h * 0.55, cy - h), (cx + h * 0.45, cy), (cx - h * 0.55, cy + h)],
-                   fill=255, width=round(t), joint="curve")
-    img.paste(ink, (0, 0), mark)
-
-    # Speed lines.
-    for y, x0, x1, alpha in v["lines"]:
-        t = thick(15)
-        cy = px(y)
-        layer = Image.new("L", (n, n), 0)
-        ImageDraw.Draw(layer).rounded_rectangle((px(x0), cy - t / 2, px(x1), cy + t / 2),
-                                                radius=0 if small else t / 2, fill=round(255 * alpha))
-        img.paste(white, (0, 0), layer)
-
-    img.putalpha(ImageChops.multiply(img.getchannel("A"), bg))
-    out = img.resize((size, size), Image.LANCZOS if size >= 40 else Image.BOX)
-    if v["mark"] == "chevron" and size < 40:
-        # Too small to draw smoothly: set the chevron's pixels one by one,
-        # centred on the front page.
-        pixels = chevron_pixels(size)
-        w = max(x for x, _ in pixels) + 1
-        h = max(y for _, y in pixels) + 1
-        x0 = round((fx0 + fx1) / 2 / SS - w / 2)
-        y0 = round((fy0 + (fy1 - fy0) * 0.56) / SS - h / 2)
-        for x, y in pixels:
-            out.putpixel((x0 + x, y0 + y), INK + (255,))
+def square(img: Image.Image, size: int, margin: float = 0.0, sharpen: bool = False) -> Image.Image:
+    """img scaled to fit a size x size square, centred, with a margin."""
+    inner = max(1, round(size * (1 - 2 * margin)))
+    w, h = img.size
+    k = inner / max(w, h)
+    small = img.resize((max(1, round(w * k)), max(1, round(h * k))), Image.LANCZOS)
+    if sharpen:
+        small = small.filter(ImageFilter.UnsharpMask(radius=0.6, percent=60, threshold=2))
+    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    out.alpha_composite(small, ((size - small.width) // 2, (size - small.height) // 2))
     return out
 
 
-def chevron_pixels(size: int) -> list[tuple[int, int]]:
-    """A ">>" drawn on the pixel grid: (arm length, stroke, gap) per size."""
-    arm, stroke, gap = {16: (2, 1, 1), 20: (3, 1, 1), 24: (3, 2, 1), 32: (4, 2, 1)}.get(size, (3, 2, 1))
-    pts = []
-    for row in range(2 * arm + 1):
-        off = arm - abs(arm - row)
-        for c in range(2):
-            start = off + c * (stroke + gap)
-            pts += [(start + i, row) for i in range(stroke)]
-    return pts
+def icon_images(sheet: Image.Image) -> dict[int, Image.Image]:
+    m, t = mark(sheet), tile(sheet)
+    images = {s: square(m, s, margin=0.0 if s <= 24 else 0.02, sharpen=s <= 32) for s in SMALL}
+    images.update({s: square(t, s, margin=0.02) for s in LARGE})
+    return images
 
 
-def preview(path: str, variants: list[str]) -> None:
-    """A sheet of each variant at the sizes Windows uses, on light and dark."""
-    show = [16, 24, 32, 48, 256]
-    zoom = {16: 4, 24: 3, 32: 3, 48: 2, 256: 1}
-    w = sum(s * zoom[s] + 24 for s in show) + 24
-    row_h = 256 + 24
-    sheet = Image.new("RGBA", (w, row_h * 2 * len(variants)))
-    for r, name in enumerate(variants):
-        for j, bgc in enumerate([(243, 243, 243), (32, 32, 32)]):
-            y0 = (2 * r + j) * row_h
-            sheet.paste(Image.new("RGBA", (w, row_h), bgc + (255,)), (0, y0))
-            x = 24
-            for s in show:
-                im = draw(s, name).resize((s * zoom[s],) * 2, Image.NEAREST)
-                sheet.alpha_composite(im, (x, y0 + 12))
-                x += s * zoom[s] + 24
-    sheet.save(path)
+def _font(size: int, bold: bool = True) -> ImageFont.FreeTypeFont:
+    windir = os.environ.get("WINDIR", r"C:\Windows")
+    names = ["seguibl.ttf", "segoeuib.ttf"] if bold else ["segoeui.ttf"]
+    for name in names:
+        path = os.path.join(windir, "Fonts", name)
+        if os.path.exists(path):
+            return ImageFont.truetype(path, size)
+    return ImageFont.load_default()
+
+
+def banner(sheet: Image.Image, width: int, height: int) -> Image.Image:
+    """A header image in the tile's own blues, so it reads the same on
+    GitHub's light and dark themes."""
+    # Background: diagonal gradient between the tile's blues.
+    yy, xx = np.mgrid[0:height, 0:width]
+    t = (xx / width * 0.7 + yy / height * 0.3)[..., None]
+    bg = (np.array(DEEP_BLUE) * (1 - t) + np.array(NIGHT_BLUE) * t).astype(np.uint8)
+    img = Image.fromarray(bg, "RGB").convert("RGBA")
+    # Soft light behind the mark.
+    glow = Image.new("L", (width, height), 0)
+    r = int(height * 0.55)
+    cx, cy = int(height * 0.62), height // 2
+    ImageDraw.Draw(glow).ellipse((cx - r, cy - r, cx + r, cy + r), fill=70)
+    glow = glow.filter(ImageFilter.GaussianBlur(height * 0.12))
+    img = Image.composite(Image.new("RGBA", img.size, (70, 140, 255, 255)), img, glow)
+
+    # The program tile (it carries the name), with a soft shadow.
+    size = min(int(height * 0.74), 300)
+    t = square(tile(sheet), size)
+    tx, ty = int(height * 0.62) - size // 2 if height < 500 else 110, (height - size) // 2
+    shadow = Image.new("L", img.size, 0)
+    shadow.paste(t.getchannel("A").point(lambda v: v * 0.55), (tx, ty + size // 30))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(size / 18))
+    img = Image.composite(Image.new("RGBA", img.size, (2, 8, 40, 255)), img, shadow)
+    img.alpha_composite(t, (tx, ty))
+
+    d = ImageDraw.Draw(img)
+    x = tx + size + int(width * 0.05)
+    head = _font(int(size * 0.17))
+    stat = _font(int(size * 0.085))
+    lines = ["Fast file and folder", "copies for Windows"]
+    lh = int(size * 0.205)
+    y = ty + int(size * 0.12)
+    for line in lines:
+        d.text((x, y), line, font=head, fill=(255, 255, 255))
+        y += lh
+    y += int(size * 0.08)
+    d.text((x, y), "20,000 small files:  57 s with Explorer  \u2192  4.6 s", font=stat,
+           fill=(255, 176, 92))
+    y += int(size * 0.13)
+    d.text((x, y), "Paste with RocketCopy  \u00b7  pause and resume  \u00b7  verified copies", font=_font(
+        int(size * 0.07), bold=False), fill=(190, 208, 245))
+    return img.convert("RGB")
+
+
+def preview(path: str) -> None:
+    """Every icon size on light and dark backgrounds, enlarged."""
+    sheet = load_sheet()
+    images = icon_images(sheet)
+    zoom = {16: 4, 20: 4, 24: 3, 32: 3, 40: 2, 48: 2, 64: 2, 96: 1, 128: 1, 256: 1}
+    w = sum(s * zoom[s] + 20 for s in images) + 20
+    rowh = 256 + 40
+    out = Image.new("RGBA", (w, rowh * 2))
+    for j, colour in enumerate([(243, 243, 243), (32, 32, 32)]):
+        out.paste(Image.new("RGBA", (w, rowh), colour + (255,)), (0, j * rowh))
+        x = 20
+        for s, im in images.items():
+            big = im.resize((s * zoom[s], s * zoom[s]), Image.NEAREST)
+            out.alpha_composite(big, (x, j * rowh + 20))
+            x += s * zoom[s] + 20
+    out.save(path)
 
 
 def main() -> None:
     if len(sys.argv) > 2 and sys.argv[1] == "--preview":
-        preview(sys.argv[2], sys.argv[3:] or list(VARIANTS))
+        preview(sys.argv[2])
         return
+    sheet = load_sheet()
+    images = icon_images(sheet)
     os.makedirs(ASSETS, exist_ok=True)
-    images = {size: draw(size) for size in SIZES}
+    os.makedirs(DOCS, exist_ok=True)
+    sizes = SMALL + LARGE
     ico = os.path.join(ASSETS, "app.ico")
-    # Pillow writes one entry per size, each taken from the matching image.
-    images[256].save(ico, format="ICO", sizes=[(k, k) for k in SIZES],
-                     append_images=[images[k] for k in SIZES if k != 256])
+    images[256].save(ico, format="ICO", sizes=[(s, s) for s in sizes],
+                     append_images=[images[s] for s in sizes if s != 256])
     images[256].save(os.path.join(ASSETS, "app-256.png"))
     images[32].save(os.path.join(ASSETS, "app-32.png"))
-    print("wrote", ico)
+    banner(sheet, 1280, 400).save(os.path.join(DOCS, "banner.png"), optimize=True)
+    banner(sheet, 1280, 640).save(os.path.join(DOCS, "social-preview.png"), optimize=True)
+    print("wrote", ico, "and the images in", DOCS)
 
 
 if __name__ == "__main__":

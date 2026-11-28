@@ -14,6 +14,7 @@ from tkinter import filedialog, messagebox, ttk
 from typing import Optional, Union
 
 from . import APP_NAME, __version__, winutil
+from .tray import TrayIcon
 from .drives import estimate_seconds, free_space, recommended_threads
 from .engine import (CopyOptions, RetryJob, RobocopyRun, build_args, describe_exit_code,
                      failed_paths, format_command, retry_options)
@@ -273,6 +274,9 @@ class App(ttk.Frame):
         self.meter = RateMeter()
         self.shown_errors = 0
         self.awake = False
+        self.tray: Optional[TrayIcon] = None
+        self._tray_at = 0.0
+        self._tray_off: Optional[str] = None
         self._detect_token = 0
         self._detect_result: Optional[tuple] = None
         self._detect_after: Optional[str] = None
@@ -393,7 +397,7 @@ class App(ttk.Frame):
             (("Check the copy afterwards (file count and sizes)", self.v_verify),
              ("…and compare contents (reads everything twice)", self.v_hash)),
             (("Keep the PC awake while copying", self.v_awake),
-             ("Sound and flash the taskbar when finished", self.v_notify)),
+             ("Notify me when finished (sound and notification)", self.v_notify)),
         )
         for pair in checks:
             row += 1
@@ -765,8 +769,15 @@ class App(ttk.Frame):
 
         if job.paused:
             self.labels["Speed"].config(text="paused")
+            self._tray_progress("Paused")
         else:
             self.labels["Speed"].config(text=f"{fps:,.0f} files/s   {fmt_bytes(cbps)}/s written")
+            verb = "Retrying" if self.phase == "retry" else "Copying"
+            if total_known and scan.files:
+                self._tray_progress(f"{verb} {fmt_bytes(st.processed_bytes)} of {fmt_bytes(scan.bytes)} "
+                                    f"({fmt_bytes(cbps)}/s), {frac * 100:.0f}%")
+            else:
+                self._tray_progress(f"{verb} {fmt_bytes(st.copied_bytes)} ({fmt_bytes(cbps)}/s)…")
         self.labels["Problems"].config(text=f"{len(st.errors):,} errors")
         if st.current:
             self.l_current.config(text=st.current)
@@ -789,6 +800,7 @@ class App(ttk.Frame):
         if code == -1:
             self.status.config(text=f"Cancelled after {fmt_duration(job.elapsed)}.")
             self._end_session()
+            self._tray_remove()
             return
         ok = code is not None and 0 <= code < 8
         if ok:
@@ -840,6 +852,7 @@ class App(ttk.Frame):
         self.labels["Time"].config(
             text=f"checking for {fmt_duration(time.perf_counter() - self.verify_started)}")
         self.status.config(text=f"Checking the copy: {v.checked_files:,} files matched{hashed}…")
+        self._tray_progress(f"Checking the copy: {v.checked_files:,} files matched")
         self.labels["Problems"].config(
             text=f"{len(self.last_errors):,} copy errors, {v.problem_count:,} check problems")
         if not v.done:
@@ -874,6 +887,10 @@ class App(ttk.Frame):
         if self.v_notify.get():
             winutil.play_sound(ok)
             winutil.flash_taskbar(self.root)
+            self._tray_done("Copy finished" if ok else "Copy finished with problems",
+                            text.replace("\n\n", "\n"), ok)
+        else:
+            self._tray_remove()
         if failed_paths(self.last_errors):
             text += "\n\nUse 'Retry failed' to copy just the files that failed."
         (messagebox.showinfo if ok else messagebox.showwarning)(APP_NAME, text)
@@ -888,8 +905,35 @@ class App(ttk.Frame):
                 self.job.cancel()
         if self.awake:
             winutil.keep_awake(False)
+        self._tray_remove()
         self._save_settings()
         self.root.destroy()
+
+    # -- notification-area icon --------------------------------------------
+    def _tray_progress(self, tip: str) -> None:
+        """Show progress in the tray icon's tooltip (at most once a second)."""
+        if self._tray_off:
+            self.after_cancel(self._tray_off)
+            self._tray_off = None
+        now = time.monotonic()
+        if self.tray and self.tray.visible and now - self._tray_at < 1.0:
+            return
+        self._tray_at = now
+        if self.tray is None:
+            self.tray = TrayIcon(self.root)
+        self.tray.show(tip)
+
+    def _tray_done(self, title: str, text: str, ok: bool) -> None:
+        """Say how it went in a notification; the icon leaves 30 s later."""
+        if self.tray is None:
+            self.tray = TrayIcon(self.root)
+        self.tray.notify(title, text, warning=not ok)
+        self._tray_off = self.after(30_000, self._tray_remove)
+
+    def _tray_remove(self) -> None:
+        self._tray_off = None
+        if self.tray:
+            self.tray.remove()
 
 
 def clean_cli_path(p: Optional[str]) -> Optional[str]:

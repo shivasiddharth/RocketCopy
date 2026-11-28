@@ -23,11 +23,15 @@ $version = (& "$venv\Scripts\python.exe" -c "import rocketcopy; print(rocketcopy
 $assets = Join-Path $PSScriptRoot "rocketcopy\assets"
 $icon = Join-Path $assets "app.ico"
 
-function Build-Exe($name, $script, $extra) {
+function Build-Exe($name, $script, $description, $extra) {
+    # Version details (Properties > Details, Task Manager, notifications).
+    $versionFile = Join-Path $PSScriptRoot "build\version-$name.txt"
+    & "$venv\Scripts\python.exe" tools\version_info.py $versionFile $description "$name.exe"
     & "$venv\Scripts\python.exe" -m PyInstaller `
         --noconfirm --clean --onefile --windowed `
         --name $name `
         --icon $icon `
+        --version-file $versionFile `
         --add-data "$assets;rocketcopy\assets" `
         @extra `
         --distpath dist --workpath "build\pyinstaller\$name" --specpath build `
@@ -35,9 +39,9 @@ function Build-Exe($name, $script, $extra) {
     if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed for $name" }
 }
 
-Build-Exe "RocketCopy" "RocketCopy.pyw" @()
+Build-Exe "RocketCopy" "RocketCopy.pyw" "RocketCopy" @()
 $app = Join-Path $PSScriptRoot "dist\RocketCopy.exe"
-Build-Exe "RocketCopy-Setup-$version" "RocketCopy-Setup.pyw" @("--add-data", "$app;payload")
+Build-Exe "RocketCopy-Setup-$version" "RocketCopy-Setup.pyw" "RocketCopy Setup" @("--add-data", "$app;payload")
 
 foreach ($f in @("dist\RocketCopy.exe", "dist\RocketCopy-Setup-$version.exe")) {
     $exe = Get-Item $f
