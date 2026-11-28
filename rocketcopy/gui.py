@@ -578,8 +578,9 @@ class App(ttk.Frame):
             if self.v_menu.get():
                 winutil.install_context_menu()
                 messagebox.showinfo(APP_NAME, "Added to Explorer's right-click menu:\n\n"
-                                    f"• Right-click a folder → Copy with {APP_NAME}…\n"
-                                    f"• Right-click inside a folder → Copy a folder here with {APP_NAME}…\n\n"
+                                    f"• Paste with {APP_NAME}: copy (Ctrl+C) or cut (Ctrl+X) files "
+                                    "in Explorer, then right-click a folder or inside one\n"
+                                    f"• Copy with {APP_NAME}…: right-click a folder to copy it\n\n"
                                     "On Windows 11 these are under 'Show more options'.")
             else:
                 winutil.uninstall_context_menu()
@@ -907,6 +908,13 @@ def parse_args(argv: Optional[list[str]] = None) -> argparse.Namespace:
     ap.add_argument("--source", help="folder to copy from")
     ap.add_argument("--dest", help="folder to copy into")
     ap.add_argument("--mode", choices=("copy", "update", "mirror"))
+    ap.add_argument("--paste", metavar="FOLDER",
+                    help="paste the files copied or cut in Explorer into FOLDER")
+    ap.add_argument("--items", nargs="+", metavar="PATH",
+                    help="with --paste: paste these instead of the clipboard")
+    ap.add_argument("--move", action="store_true", help="with --items: move instead of copy")
+    ap.add_argument("--uninstall", action="store_true", help=f"remove {APP_NAME} from this PC")
+    ap.add_argument("--quiet", action="store_true", help="with --uninstall: ask nothing")
     return ap.parse_args(argv)
 
 
@@ -933,6 +941,9 @@ def main(argv: Optional[list[str]] = None) -> None:
         ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(APP_NAME)
     except (AttributeError, OSError):
         pass
+    if args.uninstall:
+        _uninstall(quiet=args.quiet)
+        return
     winutil.migrate_from_old_name(SETTINGS_PATH)
     root = tk.Tk()
     root.title(APP_NAME)
@@ -945,11 +956,45 @@ def main(argv: Optional[list[str]] = None) -> None:
     root.after(30, lambda: winutil.set_window_icon(root))
     root.columnconfigure(0, weight=1)
     root.rowconfigure(0, weight=1)
+    if args.paste:
+        from .pastewin import run_paste
+        if run_paste(root, clean_cli_path(args.paste), args.items, args.move, SETTINGS_PATH,
+                     apply_theme):
+            root.mainloop()
+        else:
+            root.destroy()
+        return
     root.minsize(820, 760)
     initial = {"source": clean_cli_path(args.source), "dest": clean_cli_path(args.dest),
                "mode": args.mode}
     App(root, initial)
     root.mainloop()
+
+
+def _uninstall(quiet: bool) -> None:
+    from . import install
+    settings_dir = os.path.dirname(SETTINGS_PATH)
+    if not quiet:
+        root = tk.Tk()
+        root.withdraw()
+        ok = messagebox.askyesno(
+            f"Uninstall {APP_NAME}",
+            f"Remove {APP_NAME} from this PC?\n\nThis removes the program, its Start menu shortcut "
+            f"and its Explorer right-click entries (Paste with {APP_NAME} and the others).\n\n"
+            f"Your settings are kept in {settings_dir}.", icon="question")
+        if not ok:
+            root.destroy()
+            return
+    try:
+        install.uninstall(settings_dir=settings_dir)
+    except Exception as e:
+        if not quiet:
+            messagebox.showerror(f"Uninstall {APP_NAME}", f"Could not remove everything:\n{e}")
+            root.destroy()
+        sys.exit(1)
+    if not quiet:
+        messagebox.showinfo(f"Uninstall {APP_NAME}", f"{APP_NAME} has been removed.")
+        root.destroy()
 
 
 if __name__ == "__main__":

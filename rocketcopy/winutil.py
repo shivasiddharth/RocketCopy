@@ -135,8 +135,9 @@ def set_window_icon(widget) -> None:
 
 # ------------------------------------------------- Explorer right-click menu ---
 
-_KEY_FOLDER = rf"Software\Classes\Directory\shell\{APP_NAME}"
-_KEY_BACKGROUND = rf"Software\Classes\Directory\Background\shell\{APP_NAME}"
+# All entries live under the current user's own classes (no administrator
+# rights needed). Tests point this somewhere harmless.
+_CLASSES = r"Software\Classes"
 
 
 def launch_command() -> list[str]:
@@ -163,31 +164,45 @@ def _quote(parts: list[str]) -> str:
     return " ".join(f'"{p}"' for p in parts)
 
 
-def context_menu_entries() -> list[tuple[str, str, str]]:
-    """(registry key, menu text, command) for each menu entry. Right-clicking a
-    folder copies *from* it; right-clicking inside a folder copies *into* it."""
-    base = _quote(launch_command())
+def context_menu_entries(exe: Optional[str] = None) -> list[tuple[str, str, str]]:
+    """(registry key, menu text, command) for each Explorer menu entry.
+
+    Folder:              Copy with RocketCopy…  /  Paste into this folder with RocketCopy
+    Inside a folder:     Copy a folder here with RocketCopy…  /  Paste with RocketCopy
+    Drive (This PC):     Paste into this drive with RocketCopy
+    """
+    base = _quote([exe]) if exe else _quote(launch_command())
+    c = _CLASSES
     return [
-        (_KEY_FOLDER, f"Copy with {APP_NAME}…", f'{base} --source "%1"'),
-        (_KEY_BACKGROUND, f"Copy a folder here with {APP_NAME}…", f'{base} --dest "%V"'),
+        (rf"{c}\Directory\shell\{APP_NAME}", f"Copy with {APP_NAME}…", f'{base} --source "%1"'),
+        (rf"{c}\Directory\shell\{APP_NAME}Paste", f"Paste into this folder with {APP_NAME}",
+         f'{base} --paste "%1"'),
+        (rf"{c}\Directory\Background\shell\{APP_NAME}", f"Copy a folder here with {APP_NAME}…",
+         f'{base} --dest "%V"'),
+        (rf"{c}\Directory\Background\shell\{APP_NAME}Paste", f"Paste with {APP_NAME}",
+         f'{base} --paste "%V"'),
+        (rf"{c}\Drive\shell\{APP_NAME}Paste", f"Paste into this drive with {APP_NAME}",
+         f'{base} --paste "%1"'),
     ]
 
 
 def context_menu_installed() -> bool:
     try:
         import winreg
-        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, _KEY_FOLDER + r"\command"):
+        key = context_menu_entries()[0][0]
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key + r"\command"):
             return True
     except (ImportError, OSError):
         return False
 
 
-def install_context_menu() -> None:
-    """Add the entries for the current user only (no administrator rights needed)."""
+def install_context_menu(exe: Optional[str] = None) -> None:
+    """Add the entries for the current user. exe: the program they start
+    (default: this one)."""
     import winreg
-    # A frozen .exe carries its own icon; otherwise point at the .ico file.
-    icon = launch_command()[0] if getattr(sys, "frozen", False) else icon_path()
-    for key, text, command in context_menu_entries():
+    # A .exe carries its own icon; otherwise point at the .ico file.
+    icon = exe or (launch_command()[0] if getattr(sys, "frozen", False) else icon_path())
+    for key, text, command in context_menu_entries(exe):
         with winreg.CreateKey(winreg.HKEY_CURRENT_USER, key) as k:
             winreg.SetValueEx(k, "", 0, winreg.REG_SZ, text)
             winreg.SetValueEx(k, "Icon", 0, winreg.REG_SZ, icon)

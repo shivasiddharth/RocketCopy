@@ -59,6 +59,7 @@ class CopyOptions:
     dry_run: bool = False          # list what would happen (/L), change nothing
     files: list[str] = field(default_factory=list)  # copy only these names
     recurse: bool = True           # include subfolders
+    move: bool = False             # delete from the source once copied
 
     def validate(self) -> None:
         if self.mode not in MODES:
@@ -93,6 +94,10 @@ def build_args(opts: CopyOptions, log_path: Optional[str] = None) -> list[str]:
     args = ["robocopy", _clean_path(opts.source), _clean_path(opts.dest), *opts.files]
     if opts.recurse:
         args.append("/MIR" if opts.mode == "mirror" else "/E")
+    if opts.move:
+        # /MOVE also removes the emptied source folders (and the source folder
+        # itself); /MOV moves files only, for loose files pasted from a folder.
+        args.append("/MOVE" if opts.recurse else "/MOV")
     if opts.mode == "update":
         args.append("/XO")  # never replace a destination file that is newer
     if opts.threads > 1:

@@ -257,29 +257,55 @@ class ShellTests(unittest.TestCase):
         self.assertIsNone(clean_cli_path(None))
 
     def test_menu_commands(self):
-        (k1, t1, c1), (k2, t2, c2) = winutil.context_menu_entries()
-        self.assertTrue(c1.endswith('--source "%1"'))
-        self.assertTrue(c2.endswith('--dest "%V"'))
-        self.assertIn(r"Directory\Background\shell", k2)
+        entries = winutil.context_menu_entries(r"C:\Apps\RocketCopy.exe")
+        commands = {key.split("\\", 2)[2]: cmd for key, _text, cmd in entries}
+        self.assertEqual(commands[r"Directory\shell\RocketCopy"],
+                         r'"C:\Apps\RocketCopy.exe" --source "%1"')
+        self.assertEqual(commands[r"Directory\Background\shell\RocketCopyPaste"],
+                         r'"C:\Apps\RocketCopy.exe" --paste "%V"')
+        self.assertEqual(commands[r"Directory\shell\RocketCopyPaste"],
+                         r'"C:\Apps\RocketCopy.exe" --paste "%1"')
+        self.assertIn(r"Drive\shell\RocketCopyPaste", commands)
 
     def test_install_and_remove_in_a_scratch_key(self):
         import winreg
-        saved = winutil._KEY_FOLDER, winutil._KEY_BACKGROUND
+        saved = winutil._CLASSES
         base = r"Software\RocketCopyTest"
-        winutil._KEY_FOLDER, winutil._KEY_BACKGROUND = base + r"\folder", base + r"\background"
+        winutil._CLASSES = base + r"\Classes"
         try:
             winutil.install_context_menu()
             self.assertTrue(winutil.context_menu_installed())
-            with winreg.OpenKey(winreg.HKEY_CURRENT_USER, base + r"\folder\command") as k:
-                self.assertIn("--source", winreg.QueryValueEx(k, "")[0])
+            with winreg.OpenKey(winreg.HKEY_CURRENT_USER,
+                                base + r"\Classes\Directory\Background\shell\RocketCopyPaste\command") as k:
+                self.assertIn("--paste", winreg.QueryValueEx(k, "")[0])
             winutil.uninstall_context_menu()
             self.assertFalse(winutil.context_menu_installed())
+            for key, _t, _c in winutil.context_menu_entries():
+                with self.assertRaises(OSError):
+                    winreg.OpenKey(winreg.HKEY_CURRENT_USER, key)
         finally:
-            winutil._KEY_FOLDER, winutil._KEY_BACKGROUND = saved
-            try:
-                winreg.DeleteKey(winreg.HKEY_CURRENT_USER, base)
-            except OSError:
-                pass
+            winutil._CLASSES = saved
+            delete_tree(base)
+
+
+def delete_tree(key):
+    """Delete a registry key under HKCU with everything below it."""
+    import winreg
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, key) as k:
+            subs = []
+            i = 0
+            while True:
+                try:
+                    subs.append(winreg.EnumKey(k, i))
+                    i += 1
+                except OSError:
+                    break
+        for sub in subs:
+            delete_tree(key + "\\" + sub)
+        winreg.DeleteKey(winreg.HKEY_CURRENT_USER, key)
+    except OSError:
+        pass
 
 
 class MigrationTests(unittest.TestCase):
@@ -289,22 +315,16 @@ class MigrationTests(unittest.TestCase):
         import winreg
         self.winreg = winreg
         self.base = r"Software\RocketCopyMigrationTest"
-        self.saved = winutil._KEY_FOLDER, winutil._KEY_BACKGROUND, winutil._OLD_KEYS
-        winutil._KEY_FOLDER = self.base + r"\new_folder"
-        winutil._KEY_BACKGROUND = self.base + r"\new_background"
+        self.saved = winutil._CLASSES, winutil._OLD_KEYS
+        winutil._CLASSES = self.base + r"\Classes"
         winutil._OLD_KEYS = [self.base + r"\old_folder", self.base + r"\old_background"]
         self.tmp = tempfile.mkdtemp()
         self.new_settings = os.path.join(self.tmp, "RocketCopy", "settings.json")
         self.old_settings = os.path.join(self.tmp, "ParaCopy", "settings.json")
 
     def tearDown(self):
-        winutil._KEY_FOLDER, winutil._KEY_BACKGROUND, winutil._OLD_KEYS = self.saved
-        winutil._delete_keys([self.base + r"\new_folder", self.base + r"\new_background",
-                              self.base + r"\old_folder", self.base + r"\old_background"])
-        try:
-            self.winreg.DeleteKey(self.winreg.HKEY_CURRENT_USER, self.base)
-        except OSError:
-            pass
+        winutil._CLASSES, winutil._OLD_KEYS = self.saved
+        delete_tree(self.base)
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def _write(self, path, text):
