@@ -90,15 +90,22 @@ def drive_label(path: str, disks: dict) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--src-root", required=True, help="Folder for generated source data")
-    ap.add_argument("--dst", action="append", required=True, help="Destination root (repeat for several drives)")
+    ap.add_argument("--src-root", help="Folder for generated source data")
+    ap.add_argument("--dst", action="append", help="Destination root (repeat for several drives)")
     ap.add_argument("--runs", type=int, default=3)
     ap.add_argument("--scale", type=float, default=1.0, help="Shrink data sets for a quick run, e.g. 0.05")
     ap.add_argument("--scenarios", default=",".join(s.name for s in SCENARIOS))
     ap.add_argument("--engines", default=",".join(ENGINES))
     ap.add_argument("--out", default=os.path.join(REPO, "results"))
     ap.add_argument("--keep-data", action="store_true")
+    ap.add_argument("--resummarize", metavar="RESULTS_DIR",
+                    help="only rebuild summary.md of an earlier run from its runs.csv")
     args = ap.parse_args()
+    if args.resummarize:
+        resummarize(args.resummarize)
+        return
+    if not args.src_root or not args.dst:
+        ap.error("--src-root and --dst are required")
 
     scenarios = [s for s in SCENARIOS if s.name in args.scenarios.split(",")]
     engines = [e for e in args.engines.split(",") if e in ENGINES]
@@ -170,60 +177,167 @@ def main() -> None:
     log(f"Done. Results in {out_dir}")
 
 
-def fmt_rate(nbytes: int, files: int, secs: float) -> str:
-    if not secs or secs != secs:
+SHORT = {"explorer": "Explorer", "robocopy": "robocopy (1 thread)",
+         "rocketcopy-8": "RocketCopy 8 threads", "rocketcopy-32": "RocketCopy 32 threads"}
+
+
+def fmt_secs(s: float) -> str:
+    """57.0 s, 4.59 s, 1 min 04 s: readable at any size."""
+    if s != s:
         return "–"
-    mbs = nbytes / 1024**2 / secs
-    return f"{mbs:,.0f} MB/s · {files / secs:,.0f} files/s"
+    if s < 10:
+        return f"{s:.2f} s"
+    if s < 60:
+        return f"{s:.1f} s"
+    m, sec = divmod(round(s), 60)
+    if m < 60:
+        return f"{m} min {sec:02d} s"
+    h, m = divmod(m, 60)
+    return f"{h} h {m:02d} min"
 
 
-def write_summary(out_dir, rows, scenarios, engines, args, disks, totals) -> None:
+def route_title(route: str) -> str:
+    """'D: … → G: … (USB)' -> 'D: → G: (to a USB drive)', for headings."""
+    src, _, dst = route.partition(" → ")
+    a, b = src[:2], dst[:2]
+    if a == b:
+        kind = "same drive"
+    elif "(USB)" in dst:
+        kind = "to a USB drive"
+    else:
+        kind = "drive to drive"
+    return f"{a} → {b} ({kind})"
+
+
+def medians(rows, route, scenario, engines):
+    """Median verified time per engine, and how many runs failed."""
+    med, bad = {}, {}
+    for e in engines:
+        times = [r["seconds"] for r in rows
+                 if r["route"] == route and r["scenario"] == scenario and r["engine"] == e
+                 and r["verified"] and r["seconds"] == r["seconds"]]
+        bad[e] = sum(1 for r in rows if r["route"] == route and r["scenario"] == scenario
+                     and r["engine"] == e and not r["verified"])
+        if times:
+            med[e] = statistics.median(times)
+    return med, bad
+
+
+def best_rocketcopy(med: dict):
+    """(seconds, engine) of RocketCopy's fastest setting, or None."""
+    rc = [(t, e) for e, t in med.items() if e.startswith("rocketcopy")]
+    return min(rc) if rc else None
+
+
+def compare(med: dict) -> str:
+    """'12.4× faster, 52.5 s saved' (RocketCopy's best against Explorer)."""
+    best = best_rocketcopy(med)
+    if not best or BASELINE not in med:
+        return "–"
+    t, base = best[0], med[BASELINE]
+    if t <= base:
+        return f"**{base / t:.1f}× faster**, {fmt_secs(base - t)} saved"
+    return f"{t / base:.1f}× slower ({fmt_secs(t - base)} more)"
+
+
+def summary_markdown(rows, scenarios, engines, runs, scale, totals, when, machine) -> str:
+    routes = list(dict.fromkeys(r["route"] for r in rows))
     lines = [
         "# Copy benchmark results",
         "",
-        f"- Date: {dt.datetime.now():%Y-%m-%d %H:%M}",
-        f"- Machine: {platform.platform()}, {platform.processor()}",
-        f"- Runs per measurement: {args.runs} (median shown); engine order rotated every run",
-        f"- Data scale: {args.scale}",
+        f"- Date: {when}",
+        f"- Machine: {machine}",
+        f"- Runs per measurement: {runs} (median shown); engine order rotated every run",
+        f"- Data scale: {scale}",
         "- Times are wall-clock from starting the copy until it returns. Source data was",
         "  freshly generated, so reads mostly come from the Windows file cache for every engine.",
         "- Every copy was checked afterwards: same file count and total bytes as the source.",
         "",
-        "Engines:",
+        "Drives:",
         "",
     ]
-    lines += [f"- **{e}**: {ENGINES[e]}" for e in engines]
-    routes = list(dict.fromkeys(r["route"] for r in rows))
     for route in routes:
-        lines += ["", f"## {route}", ""]
-        head = "| Scenario | Data | " + " | ".join(engines) + " | Fastest vs Explorer |"
-        lines += [head, "|" + "---|" * (len(engines) + 3)]
+        lines.append(f"- {route_title(route)}: {route}")
+    lines += ["", "Engines:", ""]
+    lines += [f"- **{SHORT.get(e, e)}**: {ENGINES[e]}" for e in engines]
+
+    # At a glance: Explorer's time and RocketCopy's best time, per route.
+    lines += ["", "## At a glance: Explorer → RocketCopy", "",
+              "| Scenario | " + " | ".join(route_title(r) for r in routes) + " |",
+              "|---|" + "---|" * len(routes)]
+    for sc in scenarios:
+        cells = []
+        for route in routes:
+            med, _ = medians(rows, route, sc.name, engines)
+            best = best_rocketcopy(med)
+            if best and BASELINE in med:
+                cells.append(f"{fmt_secs(med[BASELINE])} → **{fmt_secs(best[0])}**")
+            else:
+                cells.append("–")
+        lines.append(f"| {sc.title} | " + " | ".join(cells) + " |")
+
+    for route in routes:
+        lines += ["", f"## {route_title(route)}", "", f"{route}", ""]
+        lines += ["| Scenario | Data | " + " | ".join(SHORT.get(e, e) for e in engines)
+                  + " | RocketCopy vs Explorer |", "|" + "---|" * (len(engines) + 3)]
         for sc in scenarios:
             files, nbytes = totals["project" if sc.resync else sc.name]
-            med = {}
+            med, bad = medians(rows, route, sc.name, engines)
+            best = best_rocketcopy(med)
             cells = []
             for e in engines:
-                times = [r["seconds"] for r in rows
-                         if r["route"] == route and r["scenario"] == sc.name and r["engine"] == e
-                         and r["verified"] and r["seconds"] == r["seconds"]]
-                bad = sum(1 for r in rows if r["route"] == route and r["scenario"] == sc.name
-                          and r["engine"] == e and not r["verified"])
-                if times:
-                    med[e] = statistics.median(times)
-                    cells.append(f"{med[e]:.2f}s" + (f" ({bad} failed)" if bad else ""))
-                else:
+                if e not in med:
                     cells.append("failed")
-            speed = "–"
-            if BASELINE in med:
-                best = min((m, e) for e, m in med.items() if e != BASELINE) if len(med) > 1 else None
-                if best:
-                    speed = f"**{med[BASELINE] / best[0]:.1f}×** ({best[1]})"
+                    continue
+                c = fmt_secs(med[e])
+                if best and e == best[1]:
+                    c = f"**{c}**"
+                cells.append(c + (f" ({bad[e]} failed)" if bad[e] else ""))
             data = f"{files:,} files, {nbytes / 1024**2:,.0f} MB"
-            lines.append(f"| {sc.title} | {data} | " + " | ".join(cells) + f" | {speed} |")
+            lines.append(f"| {sc.title} | {data} | " + " | ".join(cells) + f" | {compare(med)} |")
+    return "\n".join(lines) + "\n"
+
+
+def write_summary(out_dir, rows, scenarios, engines, args, disks, totals) -> None:
+    text = summary_markdown(rows, scenarios, engines, args.runs, args.scale, totals,
+                            f"{dt.datetime.now():%Y-%m-%d %H:%M}",
+                            f"{platform.platform()}, {platform.processor()}")
     with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as f:
-        f.write("\n".join(lines) + "\n")
+        f.write(text)
     with open(os.path.join(out_dir, "runs.json"), "w", encoding="utf-8") as f:
         json.dump(rows, f, indent=1, default=str)
+
+
+def resummarize(out_dir: str) -> None:
+    """Rebuild summary.md from an earlier run's runs.csv (keeps its date line)."""
+    rows, totals = [], {}
+    with open(os.path.join(out_dir, "runs.csv"), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            r["seconds"] = float(r["seconds"])
+            r["verified"] = r["verified"] == "True"
+            r["run"] = int(r["run"])
+            rows.append(r)
+            totals.setdefault(r["scenario"], (int(r["files"]), int(r["bytes"])))
+    names = list(dict.fromkeys(r["scenario"] for r in rows))
+    scenarios = [s for s in SCENARIOS if s.name in names]
+    for sc in scenarios:
+        if sc.resync:
+            totals.setdefault("project", totals[sc.name])
+    engines = [e for e in ENGINES if any(r["engine"] == e for r in rows)]
+    with open(os.path.join(out_dir, "summary.md"), encoding="utf-8") as f:
+        old = f.read()
+
+    def field(name, default):
+        for line in old.splitlines():
+            if line.startswith(f"- {name}: "):
+                return line[len(name) + 4:]
+        return default
+
+    runs = max(r["run"] for r in rows)
+    text = summary_markdown(rows, scenarios, engines, runs, field("Data scale", "1.0"), totals,
+                            field("Date", "?"), field("Machine", "?"))
+    with open(os.path.join(out_dir, "summary.md"), "w", encoding="utf-8") as f:
+        f.write(text)
 
 
 if __name__ == "__main__":

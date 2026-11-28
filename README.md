@@ -22,8 +22,9 @@ between the two is small.
 
 ## Features
 
-- **Fast**: many files copied at once (robocopy `/MT`). 6–21× faster than
-  Explorer for folders of small files; see [RESULTS.md](RESULTS.md).
+- **Fast**: many files copied at once (robocopy `/MT`). 20,000 small files
+  took about a minute with Explorer and 5–12 s with RocketCopy (6–21× faster
+  for folders of small files); see [RESULTS.md](RESULTS.md).
 - **Automatic thread count**: detects whether each folder is on an NVMe SSD,
   SATA SSD, hard drive, USB drive or network share, and picks threads to suit
   (8 for USB and hard drives, 16 for internal SSDs, 32 for network shares).
@@ -172,7 +173,7 @@ rotated every run.
 python -m bench.run_bench --src-root D:\RocketCopyBench\src --dst D:\RocketCopyBench\dst --dst G:\RocketCopyBench\dst --runs 3
 ```
 
-Add `--scale 0.05` for a quick run. Results go to `results/<date>/summary.md`
+Add `--scale 0.05` for a quick run. Results go to `results/<date>/summary.md` (times per engine and route, and time saved against Explorer)
 (plus `runs.csv` with every individual run). Generated data is deleted afterwards
 unless you pass `--keep-data`.
 
