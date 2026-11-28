@@ -85,8 +85,9 @@ All four engines (including plain robocopy) and how the test works:
 
 ## Installing
 
-Run `RocketCopy-Setup-<version>.exe`. It installs for your account only, so no
-administrator prompt:
+Download `RocketCopy-Setup-<version>.exe` from the project's **Releases** page
+on GitHub, or [build it from the source](#building-the-exe-and-the-installer).
+Run it. It installs for your account only, so there is no administrator prompt:
 
 - the program in `%LOCALAPPDATA%\Programs\RocketCopy`
 - a Start menu shortcut (and, if you tick it, one on the desktop)
@@ -122,7 +123,40 @@ A small window shows progress, speed and time left, with Pause and Cancel.
 
 ## Running from source
 
-Requirements: Windows 10/11 and Python 3.10+ (standard library only, no packages).
+You need the project's files on your PC first. The installer and the single
+.exe don't need any of this.
+
+### 1. Get Python
+
+Windows 10/11 and Python 3.10 or newer. RocketCopy uses only Python's standard
+library, so there are no packages to install.
+
+Install Python from [python.org](https://www.python.org/downloads/windows/) and
+tick **Add python.exe to PATH** in the installer. Check it in a new terminal:
+
+```powershell
+python --version
+```
+
+### 2. Get the source
+
+Either way gives you a `RocketCopy` folder:
+
+- **Download:** on the project's GitHub page, choose **Code → Download ZIP**,
+  then right-click the ZIP and choose **Extract All**.
+- **Clone with git** (keeps it easy to update with `git pull`):
+
+  ```powershell
+  git clone https://github.com/<owner>/RocketCopy.git
+  ```
+
+Then open a terminal in that folder. All the commands below run from there:
+
+```powershell
+cd RocketCopy
+```
+
+### 3. Run it
 
 ```powershell
 python -m rocketcopy
@@ -131,7 +165,7 @@ python -m rocketcopy
 or double-click `RocketCopy.pyw`. Folders can be passed in:
 `python -m rocketcopy --source D:\Photos --dest G:\Backup\Photos`.
 
-To install it as a command instead (from this folder):
+To install it as a command instead (from the same folder):
 
 ```powershell
 pip install .
@@ -143,6 +177,9 @@ of Windows: pip installs it anywhere, but on other systems the app says so and
 closes.
 
 ### Building the .exe and the installer
+
+From the project folder (see steps 1 and 2 above), with internet access for
+the first build:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File build.ps1
@@ -229,6 +266,8 @@ See [RESULTS.md](RESULTS.md) for the results on the development machine
 (also under Help → Benchmark results in the app).
 
 ## Tests
+
+From the project folder:
 
 ```powershell
 python -m unittest discover -s tests -t .
