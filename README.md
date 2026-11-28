@@ -85,7 +85,7 @@ All four engines (including plain robocopy) and how the test works:
 
 ## Installing
 
-Download `RocketCopy-Setup-<version>.exe` from the project's **Releases** page
+Download `RocketCopy-Setup-<version>.exe` from the project's [**Releases** page](https://github.com/shivasiddharth/RocketCopy/releases)
 on GitHub, or [build it from the source](#building-the-exe-and-the-installer).
 Run it. It installs for your account only, so there is no administrator prompt:
 
@@ -147,7 +147,7 @@ Either way gives you a `RocketCopy` folder:
 - **Clone with git** (keeps it easy to update with `git pull`):
 
   ```powershell
-  git clone https://github.com/<owner>/RocketCopy.git
+  git clone https://github.com/shivasiddharth/RocketCopy.git
   ```
 
 Then open a terminal in that folder. All the commands below run from there:
