@@ -20,11 +20,41 @@ only copies what changed.
 For a few very large files the disk's raw speed is the limit, and the gap
 between the two is small.
 
+## Benchmark results
+
+Time taken by Windows Explorer → time taken by RocketCopy, on the development
+machine (Windows 11, 32 GB RAM). Each time is the median of 3 runs, and every
+copy was checked afterwards.
+
+| What was copied | Size | **D: → D:**<br>within one NVMe | **D: → C:**<br>NVMe to NVMe | **D: → G:**<br>NVMe to USB-C NVMe |
+|:---|---:|:---:|:---:|:---:|
+| 20,000 tiny files | 88 MB | 57.0 s → **4.59 s**<br>12× faster | 1 min 04 s → **8.15 s**<br>7.8× faster | 1 min 09 s → **11.5 s**<br>6.0× faster |
+| Source-code tree, 8,000 files | 124 MB | 44.8 s → **2.13 s**<br>21× faster | 54.3 s → **3.39 s**<br>16× faster | 1 min 00 s → **6.90 s**<br>8.7× faster |
+| Deep tree, 25 levels, 1,000 files | 2.4 MB | 4.05 s → **0.28 s**<br>14× faster | 4.68 s → **0.49 s**<br>9.6× faster | 5.01 s → **0.54 s**<br>9.3× faster |
+| 250 photos | 1.5 GB | 1.66 s → **0.34 s**<br>4.9× faster | 1.83 s → **0.34 s**<br>5.4× faster | 3.97 s → **1.56 s**<br>2.5× faster |
+| 2 large files | 2 GB | 1.21 s → 9.51 s<br>inconclusive ¹ | 1.01 s → **0.64 s**<br>1.6× faster | 3.49 s → **2.17 s**<br>1.6× faster |
+| Re-copy, nothing changed ² | 124 MB | 37.6 s → **0.29 s**<br>129× faster | 45.7 s → **0.31 s**<br>149× faster | 51.3 s → **0.30 s**<br>170× faster |
+
+| Drive | What it is |
+|:---|:---|
+| **D:** | Crucial P3 NVMe SSD: the source for every test |
+| **C:** | WD SN560 NVMe SSD (the system drive) |
+| **G:** | external NVMe SSD on USB-C (Realtek RTL9210 enclosure) |
+
+¹ Within one drive, the SSD flushing its write cache slowed about one run in
+four for every engine, so this row's medians are not a fair comparison. Every
+engine's fastest run was 0.8–1.0 s.
+² Copying the 8,000-file tree onto an identical copy: RocketCopy skips files
+that are already the same; Explorer rewrites every one.
+
+All four engines (including plain robocopy) and how the test works:
+[RESULTS.md](RESULTS.md).
+
 ## Features
 
 - **Fast**: many files copied at once (robocopy `/MT`). 20,000 small files
-  took about a minute with Explorer and 5–12 s with RocketCopy (6–21× faster
-  for folders of small files); see [RESULTS.md](RESULTS.md).
+  took about a minute with Explorer and 5–12 s with RocketCopy; see
+  [Benchmark results](#benchmark-results).
 - **Automatic thread count**: detects whether each folder is on an NVMe SSD,
   SATA SSD, hard drive, USB drive or network share, and picks threads to suit
   (8 for USB and hard drives, 16 for internal SSDs, 32 for network shares).
@@ -152,7 +182,7 @@ source, Tools → *Show in Explorer's right-click menu* adds the same entries
 Add them from the location you will keep RocketCopy in, since the entries
 point at that path. The installer does this for you.
 
-## Benchmark
+## Running the benchmark
 
 `bench/run_bench.py` compares four engines on generated data:
 
@@ -173,9 +203,10 @@ rotated every run.
 python -m bench.run_bench --src-root D:\RocketCopyBench\src --dst D:\RocketCopyBench\dst --dst G:\RocketCopyBench\dst --runs 3
 ```
 
-Add `--scale 0.05` for a quick run. Results go to `results/<date>/summary.md` (times per engine and route, and time saved against Explorer)
-(plus `runs.csv` with every individual run). Generated data is deleted afterwards
-unless you pass `--keep-data`.
+Add `--scale 0.05` for a quick run. Results go to `results/<date>/summary.md`
+(times per engine and route, and time saved against Explorer), plus `runs.csv`
+with every individual run. Generated data is deleted afterwards unless you pass
+`--keep-data`.
 
 **Caveats.** Source data is freshly generated, so reads mostly come from the
 Windows file cache for every engine; times measure how long the copy takes to
